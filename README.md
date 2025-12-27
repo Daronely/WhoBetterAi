@@ -22,6 +22,27 @@ Groq = https://console.groq.com/
 LM arena = https://lmarena.ai/
 DeepSeek = https://chat.deepseek.com/
 
+
+
+رتبه بندی :
+claud = 10/10
+Copilot = 7/10
+DeepAI = 2/10
+DeepSeek = 8.5/10
+ErnieAI = 5/10
+Gemini = 7.5/10
+gpt = 5/10
+Grok = 4/10
+Groq = 4/10
+Hooshang = Zero
+Huanyan = 3/10
+Kimi = 9/10
+longcat = 5/10 
+Mistral = 7/10
+PerAi = 8.5/10
+qwen = 4/10
+Zai = 6/10 
+
 ------------------------------------------------------------------
 ENG
 
@@ -44,3 +65,23 @@ Grok = https://grok.com/
 Groq = https://console.groq.com/
 LM arena = https://lmarena.ai/
 DeepSeek = https://chat.deepseek.com/
+
+Rate's
+
+claud = 10/10
+Copilot = 7/10
+DeepAI = 2/10
+DeepSeek = 8.5/10
+ErnieAI = 5/10
+Gemini = 7.5/10
+gpt = 5/10
+Grok = 4/10
+Groq = 4/10
+Hooshang = Zero
+Huanyan = 3/10
+Kimi = 9/10
+longcat = 5/10 
+Mistral = 7/10
+PerAi = 8.5/10
+qwen = 4/10
+Zai = 6/10 
