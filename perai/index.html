@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteAccount - بهترین منبع اکانت های Steam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>⚡ EliteAccount</h1>
+                    <p class="tagline">بهترین منبع اکانت های Steam</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="جستجو اکانت...">
+                        <button>🔍</button>
+                    </div>
+                    <button class="cart-btn" onclick="goToCart()">
+                        🛒 سبد خرید <span id="cartCount">0</span>
+                    </button>
+                    <button class="login-btn" onclick="showLoginModal()">👤 ورود/ثبت‌نام</button>
+                </div>
+            </div>
+            <nav class="navbar">
+                <a href="#home" onclick="loadPage('index.html')" class="active">خانه</a>
+                <a href="#games" onclick="loadPage('games.html')">بازی های Steam</a>
+                <a href="#about" onclick="loadPage('about.html')">درباره ما</a>
+                <a href="#admin" onclick="loadPage('admin.html')" class="admin-link">پنل ادمین</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>خوش آمدید به EliteAccount</h2>
+            <p>بزرگترین فروشگاه آنلاین اکانت های Steam با قیمت مناسب و امن</p>
+            <button class="cta-btn" onclick="document.getElementById('accounts-section').scrollIntoView({behavior: 'smooth'})">شروع خریدار کنید</button>
+        </div>
+        <div class="hero-image">
+            <div class="hero-animation">🎮</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>اکانت های اصل</h3>
+                    <p>تمام اکانت های ما ۱۰۰٪ اصل و معتبر هستند</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>امن و محفوظ</h3>
+                    <p>تراکنش های شما با بالاترین سطح رمزگذاری محفوظ است</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>تحویل فوری</h3>
+                    <p>اکانت خریداری شده فی الفور به دستتان می‌رسد</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>قیمت مناسب</h3>
+                    <p>رقابتی ترین قیمت ها در بازار</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>پشتیبانی ۲۴/۷</h3>
+                    <p>تیم پشتیبانی ما همیشه آماده کمک است</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎁</div>
+                    <h3>تخفیف های ویژه</h3>
+                    <p>عضویت در برنامه وفاداری و دریافت تخفیف</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <h2>فیلتر اکانت ها</h2>
+            <div class="filter-group">
+                <input type="range" id="priceFilter" min="0" max="5000000" value="5000000" class="slider">
+                <span>قیمت: <strong id="priceDisplay">همه</strong></span>
+                <select id="sortFilter" class="filter-select">
+                    <option value="newest">جدیدترین</option>
+                    <option value="priceLow">ارزان ترین</option>
+                    <option value="priceHigh">گران ترین</option>
+                    <option value="popular">محبوب ترین</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accounts Section -->
+    <section id="accounts-section" class="accounts-section">
+        <div class="container">
+            <h2>اکانت های دسترس</h2>
+            <div class="accounts-grid" id="accountsGrid">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>عضویت در خبرنامه</h2>
+            <p>جدیدترین پیشنهادات و تخفیف های ویژه را دریافت کنید</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="آدرس ایمیل خود را وارد کنید">
+                <button>عضویت</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div class="modal-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">ورود</button>
+                <button class="tab-btn" onclick="switchTab('signup')">ثبت‌نام</button>
+            </div>
+            
+            <div id="login" class="tab-content active">
+                <h2>ورود به حساب کاربری</h2>
+                <form onsubmit="handleLogin(event)">
+                    <input type="email" placeholder="ایمیل" required>
+                    <input type="password" placeholder="رمز عبور" required>
+                    <button type="submit">ورود</button>
+                </form>
+                <p class="form-link">رمز را فراموش کردید؟ <a href="#">بازیابی</a></p>
+            </div>
+            
+            <div id="signup" class="tab-content">
+                <h2>ثبت‌نام حساب جدید</h2>
+                <form onsubmit="handleSignup(event)">
+                    <input type="text" placeholder="نام کاربری" required>
+                    <input type="email" placeholder="ایمیل" required>
+                    <input type="password" placeholder="رمز عبور" required>
+                    <input type="password" placeholder="تکرار رمز عبور" required>
+                    <label class="checkbox">
+                        <input type="checkbox" required>
+                        <span>شرایط و ضوابط را می‌پذیرم</span>
+                    </label>
+                    <button type="submit">ثبت‌نام</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>EliteAccount</h4>
+                    <p>بهترین فروشگاه اکانت Steam در ایران</p>
+                </div>
+                <div class="footer-section">
+                    <h4>لینک های سریع</h4>
+                    <ul>
+                        <li><a href="#home">خانه</a></li>
+                        <li><a href="#games">بازی ها</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تماس با ما</h4>
+                    <p>📧 support@eliteaccount.ir</p>
+                    <p>📱 ۰۹۱۲۳۴۵۶۷۸۹</p>
+                </div>
+                <div class="footer-section">
+                    <h4>شبکه های اجتماعی</h4>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📷</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۲۰۲۵ EliteAccount. تمام حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
