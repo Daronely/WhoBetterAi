@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استیم‌شاپ | مرجع خرید اکانت‌های قانونی استیم</title>
+    <!-- فونت وزیرمتن برای فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1b2838; /* استیم بلو تیره */
+            --secondary-color: #2a475e; /* استیم بلو روشن‌تر */
+            --accent-color: #66c0f4; /* آبی روشن استیم */
+            --success-color: #a4d007; /* سبز استیم */
+            --text-color: #c6d4df;
+            --light-text: #ffffff;
+            --bg-color: #171a21;
+            --card-bg: #16202d;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: rgba(23, 26, 33, 0.95);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--accent-color); }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--text-color);
+            color: var(--light-text);
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+        .btn-primary {
+            background: linear-gradient(to right, #47bfff 5%, #1a9fff 100%);
+            color: white;
+            box-shadow: 0 0 10px rgba(26, 159, 255, 0.3);
+        }
+        .btn-primary:hover { box-shadow: 0 0 20px rgba(26, 159, 255, 0.6); transform: translateY(-2px); }
+
+        .btn-danger { background: #d32f2f; color: white; }
+        .btn-success { background: var(--success-color); color: #fff; }
+        .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+        /* --- Sections General --- */
+        .section {
+            padding: 4rem 2rem;
+            min-height: 80vh;
+            display: none; /* Controlled by JS */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { color: var(--light-text); margin-bottom: 1.5rem; }
+        h2 { border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px; display: inline-block; }
+
+        /* --- Home (Products) --- */
+        .filters {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--secondary-color);
+            white-space: nowrap;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--light-text);
+            margin-bottom: 5px;
+        }
+
+        .product-meta {
+            font-size: 0.85rem;
+            color: #8f98a0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--success-color);
+            font-weight: bold;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- About & Info --- */
+        .about-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* --- Cart --- */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .cart-table th, .cart-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        .cart-table th { background: var(--secondary-color); color: var(--light-text); }
+        
+        .cart-summary {
+            margin-top: 2rem;
+            text-align: left;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- Auth Forms --- */
+        .auth-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--light-text); }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--secondary-color);
+            background: #2a3b4c;
+            color: white;
+        }
+        .form-group input:focus { border-color: var(--accent-color); }
+
+        .auth-toggle { text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--accent-color); cursor: pointer; }
+
+        /* --- Admin Panel --- */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .admin-controls {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+        }
+
+        /* --- Toast Notification --- */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #323e4c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 4px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            min-width: 250px;
+            animation: slideIn 0.3s ease;
+        }
+        .toast.success { border-left-color: var(--success-color); }
+        .toast.error { border-left-color: #d32f2f; }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            nav ul { gap: 10px; font-size: 0.8rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .cart-summary { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fab fa-steam fa-lg"></i>
+            <span>استیم‌شاپ</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showSection('home')" class="active">خانه</a></li>
+                <li><a href="#" onclick="showSection('about')">درباره ما</a></li>
+                <li><a href="#" onclick="showSection('cart')">سبد خرید <span id="cart-count">(0)</span></a></li>
+                <li id="admin-link" style="display: none;"><a href="#" onclick="showSection('admin')">پنل مدیریت</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="auth-buttons">
+            <!-- Injected via JS -->
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://picsum.photos/seed/gaming/1200/400'); background-size: cover; padding: 3rem; border-radius: 8px; margin-bottom: 2rem; text-align: center;">
+                <h1 style="font-size: 2.5rem; text-shadow: 0 0 10px black;">خرید اکانت‌های قانونی استیم</h1>
+                <p style="font-size: 1.1rem; color: #ddd;">بهترین بازی‌ها، کمترین قیمت، تحویل آنی</p>
+            </div>
+
+            <h2>محصولات</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">همه</button>
+                <button class="filter-btn" onclick="filterProducts('action')">اکشن</button>
+                <button class="filter-btn" onclick="filterProducts('rpg')">نقش‌آفرینی (RPG)</button>
+                <button class="filter-btn" onclick="filterProducts('sports')">ورزشی</button>
+                <button class="filter-btn" onclick="filterProducts('strategy')">استراتژی</button>
+            </div>
+            
+            <div class="products-grid" id="products-container">
+                <!-- Products Injected via JS -->
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <h2>درباره استیم‌شاپ</h2>
+            <div class="about-content">
+                <p>
+                    استیم‌شاپ به عنوان یکی از پیشگامان در زمینه فروش اکانت‌های قانونی پلتفرم استیم (Steam) با هدف ارائه خدمات امن و سریع به گیمرهای عزیز تاسیس شده است.
+                </p>
+                <br>
+                <h3>چرا باید اکانت بخواهیم؟</h3>
+                <p>
+                    با توجه به تحریم‌ها و قیمت بالای دلار، خرید مستقیم بازی‌ها از استیم برای کاربران ایرانی بسیار دشوار است. ما در استیم‌شاپ اکانت‌های قانونی و بدون محدودیت (Region Free) را با قیمتی مناسب در اختیار شما قرار می‌دهیم تا بدون هیچ نگرانی لایسنس بازی‌های محبوب خود را تجربه کنید.
+                </p>
+                <br>
+                <ul style="margin-right: 20px;">
+                    <li><i class="fas fa-check-circle" style="color:var(--success-color)"></i> تحویل آنی اطلاعات پس از پرداخت</li>
+                    <li><i class="fas fa-check-circle" style="color:var(--success-color)"></i> پشتیبانی ۲۴ ساعته در واتساپ و تلگرام</li>
+                    <li><i class="fas fa-check-circle" style="color:var(--success-color)"></i> گارانتی تا آخرین آپدیت بازی</li>
+                    <li><i class="fas fa-check-circle" style="color:var(--success-color)"></i> قابلیت بازی آنلاین در تمامی عناوین</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CART SECTION -->
+        <section id="cart" class="section">
+            <h2>سبد خرید شما</h2>
+            <div id="cart-content">
+                <!-- Table or Empty State Injected Here -->
+            </div>
+        </section>
+
+        <!-- AUTH SECTION -->
+        <section id="auth" class="section">
+            <div class="auth-container">
+                <h2 id="auth-title" style="text-align: center;">ورود به حساب</h2>
+                <form id="auth-form" onsubmit="handleAuth(event)">
+                    <div class="form-group">
+                        <label>نام کاربری</label>
+                        <input type="text" id="username" required placeholder="admin یا نام کاربری خود">
+                    </div>
+                    <div class="form-group">
+                        <label>رمز عبور</label>
+                        <input type="password" id="password" required placeholder="admin یا رمز عبور">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">ورود</button>
+                </form>
+                <div class="auth-toggle" onclick="toggleAuthMode()">حساب کاربری ندارید؟ ثبت نام کنید</div>
+            </div>
+        </section>
+
+        <!-- ADMIN SECTION -->
+        <section id="admin" class="section">
+            <div class="admin-header">
+                <h2>پنل مدیریت</h2>
+                <button class="btn btn-sm btn-outline" onclick="logout()">خروج ادمین</button>
+            </div>
+            
+            <div class="admin-controls">
+                <h3>افزودن محصول جدید</h3>
+                <form id="add-product-form" onsubmit="addProduct(event)" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <input type="text" id="new-title" placeholder="نام بازی" required style="padding: 10px; background: #2a3b4c; border: 1px solid #444; color: white;">
+                    <input type="number" id="new-price" placeholder="قیمت (تومان)" required style="padding: 10px; background: #2a3b4c; border: 1px solid #444; color: white;">
+                    <select id="new-cat" style="padding: 10px; background: #2a3b4c; border: 1px solid #444; color: white;">
+                        <option value="action">اکشن</option>
+                        <option value="rpg">نقش آفرینی</option>
+                        <option value="sports">ورزشی</option>
+                        <option value="strategy">استراتژی</option>
+                    </select>
+                    <button type="submit" class="btn btn-success">افزودن به سایت</button>
+                </form>
+            </div>
+
+            <h3>مدیریت محصولات موجود</h3>
+            <div class="products-grid" id="admin-products-container">
+                <!-- Admin Product List Injected Here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 2rem; margin-top: 2rem; background: rgba(0,0,0,0.3); color: #666;">
+        <p>© 2023 استیم‌شاپ | طراحی شده با ❤️ برای گیمرها</p>
+    </footer>
+
+    <script>
+        // --- Data & State ---
+        let currentUser = null; // null or { username, role: 'user'|'admin' }
+        let cart = [];
+        let isLoginMode = true;
+
+        // Initial Dummy Data
+        let products = [
+            { id: 1, title: "Grand Theft Auto V", category: "action", price: 450000, img: "https://picsum.photos/seed/gtav/300/200" },
+            { id: 2, title: "Elden Ring", category: "rpg", price: 890000, img: "https://picsum.photos/seed/elden/300/200" },
+            { id: 3, title: "FIFA 24", category: "sports", price: 750000, img: "https://picsum.photos/seed/fifa/300/200" },
+            { id: 4, title: "Cyberpunk 2077", category: "rpg", price: 600000, img: "https://picsum.photos/seed/cyber/300/200" },
+            { id: 5, title: "Civilization VI", category: "strategy", price: 320000, img: "https://picsum.photos/seed/civ/300/200" },
+            { id: 6, title: "Red Dead Redemption 2", category: "action", price: 950000, img: "https://picsum.photos/seed/rdr2/300/200" },
+            { id: 7, title: "Counter-Strike 2", category: "action", price: 150000, img: "https://picsum.photos/seed/csgo/300/200" },
+            { id: 8, title: "Baldur's Gate 3", category: "rpg", price: 1100000, img: "https://picsum.photos/seed/baldur/300/200" },
+        ];
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateAuthUI();
+            checkUrlHash();
+        });
+
+        function checkUrlHash() {
+            // Default to home
+            showSection('home');
+        }
+
+        // --- Navigation ---
+        function showSection(sectionId) {
+            // Protection logic
+            if (sectionId === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
+                showToast('دسترسی غیرمجاز! لطفا وارد شوید.', 'error');
+                showSection('auth');
+                return;
+            }
+            if (sectionId === 'cart' && cart.length === 0) {
+                // Allow showing empty cart, just render empty state
+            }
+
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            // Show target
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update Nav Active State
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            // Simple logic to find the link pointing to this section
+            // Note: In a real app, use IDs on links. Here we just iterate manually if needed or leave simple.
+            
+            window.scrollTo(0,0);
+
+            if(sectionId === 'cart') renderCart();
+            if(sectionId === 'admin') renderAdminProducts();
+        }
+
+        // --- Product Logic ---
+        function renderProducts(filter = 'all') {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${p.img}" alt="${p.title}" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <div class="product-title">${p.title}</div>
+                            <div class="product-meta">
+                                <i class="fas fa-gamepad"></i> <span style="text-transform: capitalize;">${translateCat(p.category)}</span>
+                            </div>
+                        </div>
+                        <div class="product-price">
+                            ${formatPrice(p.price)} تومان
+                            <button onclick="addToCart(${p.id})" class="btn btn-sm btn-primary"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText === (filter === 'all' ? 'همه' : (filter === 'rpg' ? 'نقش‌آفرینی' : translateCat(filter)))) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function filterProducts(cat) {
+            renderProducts(cat);
+        }
+
+        function translateCat(cat) {
+            const map = {
+                'action': 'اکشن', 'rpg': 'نقش آفرینی', 'sports': 'ورزشی', 'strategy': 'استراتژی'
+            };
+            return map[cat] || cat;
+        }
+
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // --- Cart Logic ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                updateCartCount();
+                showToast(`${product.title} به سبد خرید اضافه شد.`, 'success');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            renderCart();
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').innerText = `(${cart.length})`;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-content');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #666;">
+                        <i class="fas fa-shopping-basket fa-3x" style="margin-bottom: 1rem;"></i>
+                        <p>سبد خرید شما خالی است.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showSection('home')">بازگشت به فروشگاه</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            let html = `
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>محصول</th>
+                            <th>دسته بندی</th>
+                            <th>قیمت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <tr>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <img src="${item.img}" width="50" style="border-radius:4px;">
+                                ${item.title}
+                            </div>
+                        </td>
+                        <td>${translateCat(item.category)}</td>
+                        <td>${formatPrice(item.price)} تومان</td>
+                        <td><button onclick="removeFromCart(${index})" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+                <div class="cart-summary">
+                    <div>مجموع قابل پرداخت: <span style="color: var(--success-color); font-size: 1.5rem; font-weight: bold;">${formatPrice(total)} تومان</span></div>
+                    <button class="btn btn-primary" onclick="checkout()">پرداخت نهایی</button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function checkout() {
+            if(!currentUser) {
+                showToast('لطفا ابتدا وارد حساب کاربری خود شوید.', 'error');
+                showSection('auth');
+                return;
+            }
+            showToast('در حال انتقال به درگاه پرداخت...', 'success');
+            setTimeout(() => {
+                alert(`پرداخت با موفقیت انجام شد!\nمقدار: ${formatPrice(cart.reduce((a,b)=>a+b.price,0))} تومان\nمحصولات به ایمیل شما ارسال شدند.`);
+                cart = [];
+                updateCartCount();
+                showSection('home');
+            }, 1500);
+        }
+
+        // --- Auth Logic ---
+        function updateAuthUI() {
+            const btns = document.getElementById('auth-buttons');
+            const adminLink = document.getElementById('admin-link');
+
+            if (currentUser) {
+                btns.innerHTML = `
+                    <span style="color:white; align-self:center;">سلام, ${currentUser.username}</span>
+                    <button class="btn btn-outline btn-sm" onclick="logout()">خروج</button>
+                `;
+                if(currentUser.role === 'admin') {
+                    adminLink.style.display = 'block';
+                }
+            } else {
+                btns.innerHTML = `
+                    <button class="btn btn-outline btn-sm" onclick="showSection('auth')">ورود / ثبت نام</button>
+                `;
+                adminLink.style.display = 'none';
+            }
+        }
+
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('auth-title').innerText = isLoginMode ? 'ورود به حساب' : 'ثبت نام حساب جدید';
+            document.querySelector('#auth-form button').innerText = isLoginMode ? 'ورود' : 'ثبت نام';
+            document.querySelector('.auth-toggle').innerText = isLoginMode ? 'حساب کاربری ندارید؟ ثبت نام کنید' : 'حساب کاربری دارید؟ وارد شوید';
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value.trim();
+
+            if (isLoginMode) {
+                // Login Logic
+                if (u === 'admin' && p === 'admin') {
+                    currentUser = { username: 'Admin', role: 'admin' };
+                    showToast('مدیر گرامی، خوش آمدید!', 'success');
+                    updateAuthUI();
+                    showSection('admin');
+                } else if (u && p) {
+                    currentUser = { username: u, role: 'user' };
+                    showToast(`خوش آمدید ${u}`, 'success');
+                    updateAuthUI();
+                    showSection('home');
+                } else {
+                    showToast('نام کاربری یا رمز عبور اشتباه است.', 'error');
+                }
+            } else {
+                // Register Logic (Mock)
+                currentUser = { username: u, role: 'user' };
+                showToast('ثبت نام با موفقیت انجام شد.', 'success');
+                updateAuthUI();
+                showSection('home');
+            }
+            
+            // Reset fields
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function logout() {
+            currentUser = null;
+            updateAuthUI();
+            showSection('home');
+            showToast('با موفقیت خارج شدید.', 'success');
+        }
+
+        // --- Admin Logic ---
+        function renderAdminProducts() {
+            const container = document.getElementById('admin-products-container');
+            container.innerHTML = '';
+            products.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${p.img}" class="product-img" style="height: 120px;">
+                    <div class="product-info">
+                        <div style="font-weight:bold;">${p.title}</div>
+                        <div style="font-size:0.9rem; color:#888;">${formatPrice(p.price)} تومان</div>
+                        <button onclick="deleteProduct(${p.id})" class="btn btn-sm btn-danger" style="margin-top:10px; width:100%;">حذف محصول</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addProduct(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-title').value;
+            const price = parseInt(document.getElementById('new-price').value);
+            const cat = document.getElementById('new-cat').value;
+            
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            
+            products.push({
+                id: newId,
+                title: title,
+                price: price,
+                category: cat,
+                img: `https://picsum.photos/seed/${newId}/300/200` // Random placeholder
+            });
+
+            showToast('محصول جدید اضافه شد.', 'success');
+            renderAdminProducts();
+            renderProducts(); // Update home view
+            e.target.reset();
+        }
+
+        function deleteProduct(id) {
+            if(confirm('آیا از حذف این محصول اطمینان دارید؟')) {
+                products = products.filter(p => p.id !== id);
+                renderAdminProducts();
+                renderProducts(); // Update home view
+                showToast('محصول حذف شد.', 'success');
+            }
+        }
+
+        // --- Utilities ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>

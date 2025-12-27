@@ -1,0 +1,43 @@
+<!-- admin.html: Admin panel -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل ادمین</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="games.html">درباره بازی‌ها</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="cart.html">سبد خرید</a></li>
+                <li><a href="login.html">ورود</a></li>
+                <li><a href="signup.html">ثبت‌نام</a></li>
+                <li><a href="admin.html">پنل ادمین</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <form id="admin-login-form" onsubmit="return adminLogin()">
+            <h2>ورود ادمین</h2>
+            <input type="text" id="admin-username" placeholder="نام کاربری (admin)" required>
+            <input type="password" id="admin-password" placeholder="رمز عبور (admin)" required>
+            <button type="submit">ورود</button>
+        </form>
+        <div id="admin-panel" style="display: none;">
+            <h1>پنل ادمین</h1>
+            <p>اینجا می‌توانید اکانت‌ها را مدیریت کنید، کاربران را ببینید و غیره. (این یک شبیه‌سازی است)</p>
+            <!-- Add admin features here, e.g., buttons to add accounts -->
+            <button>اضافه کردن اکانت جدید</button>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 سایت فروش اکانت استیم</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

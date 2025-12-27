@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SteamKing | مرجع اکانت های پرمیوم</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- فونت وزیر و آیکون -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- نوار بالا -->
+    <nav class="navbar">
+        <div class="logo">Steam<span>King</span></div>
+        <ul class="nav-links">
+            <li onclick="router('home')">خانه</li>
+            <li onclick="router('games')">بازی ها</li>
+            <li onclick="router('about')">درباره ما</li>
+        </ul>
+        <div class="nav-actions">
+            <div class="cart-icon" onclick="router('cart')">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <button id="auth-btn" class="btn-neon" onclick="router('login')">ورود / ثبت نام</button>
+        </div>
+    </nav>
+
+    <!-- محتوای اصلی (داینامیک) -->
+    <main id="app">
+        <!-- اینجا با جاوااسکریپت پر میشه -->
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <p>طراحی شده با ❤️ توسط مهندس هوش مصنوعی | © 2024</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

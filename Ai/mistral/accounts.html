@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اکانت‌ها - GameAccount</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <h1>GameAccount</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">خانه</a></li>
+                    <li><a href="accounts.html" class="active">اکانت‌ها</a></li>
+                    <li><a href="games.html">بازی‌ها</a></li>
+                    <li><a href="about.html">درباره ما</a></li>
+                    <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> سبد خرید</a></li>
+                    <li><a href="login.html"><i class="fas fa-user"></i> ورود</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="accounts-page">
+        <div class="container">
+            <h2>لیست اکانت‌های بازی</h2>
+            <div class="filter-section">
+                <select id="game-filter">
+                    <option value="all">همه بازی‌ها</option>
+                    <option value="cs2">CS2</option>
+                    <option value="gta5">GTA V</option>
+                    <option value="borderlands3">Borderlands 3</option>
+                    <option value="dota2">Dota 2</option>
+                    <option value="pubg">PUBG</option>
+                </select>
+                <select id="price-filter">
+                    <option value="all">همه قیمت‌ها</option>
+                    <option value="0-500">زیر 500 هزار تومان</option>
+                    <option value="500-1000">500 تا 1 میلیون تومان</option>
+                    <option value="1000+">بیش از 1 میلیون تومان</option>
+                </select>
+            </div>
+            <div class="accounts-grid">
+                <div class="account-card" data-game="cs2" data-price="1200000">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1084600/header.jpg" alt="CS2">
+                    <h3>اکانت CS2 پرمیوم</h3>
+                    <p>سطح 100 - تمام اسکین‌های کمیاب - 5000 ساعت بازی</p>
+                    <div class="price">1,200,000 تومان</div>
+                    <button class="btn" onclick="addToCart(1, 'اکانت CS2 پرمیوم', 1200000)">افزودن به سبد</button>
+                </div>
+                <div class="account-card" data-game="gta5" data-price="850000">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/275850/header.jpg" alt="GTA V">
+                    <h3>اکانت GTA V کامل</h3>
+                    <p>تمام DLCها - پول و آیتم‌های فراوان - سطح 100</p>
+                    <div class="price">850,000 تومان</div>
+                    <button class="btn" onclick="addToCart(2, 'اکانت GTA V کامل', 850000)">افزودن به سبد</button>
+                </div>
+                <div class="account-card" data-game="borderlands3" data-price="600000">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/397540/header.jpg" alt="Borderlands 3">
+                    <h3>اکانت Borderlands 3</h3>
+                    <p>تمام DLCها - کاراکترهای ویژه - سطح 72</p>
+                    <div class="price">600,000 تومان</div>
+                    <button class="btn" onclick="addToCart(3, 'اکانت Borderlands 3', 600000)">افزودن به سبد</button>
+                </div>
+                <div class="account-card" data-game="dota2" data-price="450000">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg" alt="Dota 2">
+                    <h3>اکانت Dota 2 کامل</h3>
+                    <p>تمام آیتم‌های کمیاب - سطح 300 - هزاران ساعت بازی</p>
+                    <div class="price">450,000 تومان</div>
+                    <button class="btn" onclick="addToCart(4, 'اکانت Dota 2 کامل', 450000)">افزودن به سبد</button>
+                </div>
+                <div class="account-card" data-game="pubg" data-price="300000">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg" alt="PUBG">
+                    <h3>اکانت PUBG پرمیوم</h3>
+                    <p>تمام اسکین‌های کمیاب - سطح 100 - هزاران ساعت بازی</p>
+                    <div class="price">300,000 تومان</div>
+                    <button class="btn" onclick="addToCart(5, 'اکانت PUBG پرمیوم', 300000)">افزودن به سبد</button>
+                </div>
+                <div class="account-card" data-game="cs2" data-price="950000">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1084600/header.jpg" alt="CS2">
+                    <h3>اکانت CS2 متوسط</h3>
+                    <p>سطح 50 - اسکین‌های خوب - 2000 ساعت بازی</p>
+                    <div class="price">950,000 تومان</div>
+                    <button class="btn" onclick="addToCart(6, 'اکانت CS2 متوسط', 950000)">افزودن به سبد</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>GameAccount</h3>
+                    <p>بهترین اکانت‌های بازی‌های استیم را با قیمت مناسب از ما بخرید</p>
+                </div>
+                <div class="footer-col">
+                    <h3>لینک‌های مفید</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="accounts.html">اکانت‌ها</a></li>
+                        <li><a href="games.html">بازی‌ها</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>تماس با ما</h3>
+                    <p><i class="fas fa-envelope"></i> support@gameaccount.ir</p>
+                    <p><i class="fas fa-phone"></i> 021-12345678</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>تمام حقوق محفوظ است © 2023 GameAccount</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // فیلتر کردن اکانت‌ها
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameFilter = document.getElementById('game-filter');
+            const priceFilter = document.getElementById('price-filter');
+            const accountCards = document.querySelectorAll('.account-card');
+
+            function filterAccounts() {
+                const selectedGame = gameFilter.value;
+                const selectedPrice = priceFilter.value;
+
+                accountCards.forEach(card => {
+                    const game = card.getAttribute('data-game');
+                    const price = parseInt(card.getAttribute('data-price'));
+
+                    let gameMatch = selectedGame === 'all' || game === selectedGame;
+                    let priceMatch = true;
+
+                    if (selectedPrice !== 'all') {
+                        if (selectedPrice === '0-500') {
+                            priceMatch = price < 500000;
+                        } else if (selectedPrice === '500-1000') {
+                            priceMatch = price >= 500000 && price <= 1000000;
+                        } else if (selectedPrice === '1000+') {
+                            priceMatch = price > 1000000;
+                        }
+                    }
+
+                    if (gameMatch && priceMatch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            gameFilter.addEventListener('change', filterAccounts);
+            priceFilter.addEventListener('change', filterAccounts);
+        });
+    </script>
+</body>
+</html>

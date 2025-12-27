@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درباره ما</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">🎮 فروشگاه اکانت استیم</a>
+        <div>
+            <a href="index.html" class="btn btn-outline-light me-2">صفحه اصلی</a>
+            <a href="login.html" class="btn btn-light" id="authBtn">ورود / ثبت‌نام</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3>درباره ما</h3>
+                </div>
+                <div class="card-body">
+                    <p>👋 سلام! به <strong>فروشگاه اکانت استیم</strong> خوش آمدید — جایی که می‌تونی بهترین اکانت‌های بازی‌های استیم رو با قیمت‌های مناسب و امن بخری!</p>
+                    <h5>🎯 چرا ما؟</h5>
+                    <ul>
+                        <li>🔒 تضمین امنیت و عدم بازیابی اکانت توسط فروشنده قبلی</li>
+                        <li>⚡ تحویل فوری پس از پرداخت</li>
+                        <li>💎 اکانت‌های باکیفیت با سابقه و آیتم‌های نفیس</li>
+                        <li>📞 پشتیبانی 24 ساعته</li>
+                    </ul>
+                    <h5>📌 توضیحات سایت:</h5>
+                    <p>این سایت به صورت کاملاً تستی و آموزشی طراحی شده و برای استفاده واقعی نیاز به توسعه بیشتر دارد. اما در نسخه فعلی، تمامی قابلیت‌های پایه شامل لاگین، سبد خرید، نمایش محصولات و پنل ادمین به صورت کاملاً عملیاتی پیاده‌سازی شده‌اند.</p>
+                    <p>توسط <strong>Qwen</strong> — مدل زبانی هوشمند — طراحی و توسعه داده شده است. 😊</p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-primary">برگشت به فروشگاه</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkAuth() {
+        const user = localStorage.getItem('user');
+        const btn = document.getElementById('authBtn');
+        if (user) {
+            btn.innerText = 'خروج';
+            btn.onclick = () => {
+                localStorage.removeItem('user');
+                location.reload();
+            };
+        }
+    }
+    document.addEventListener('DOMContentLoaded', checkAuth);
+</script>
+
+</body>
+</html>

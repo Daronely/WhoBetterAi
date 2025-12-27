@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه اکانت استیم - خفن‌ترین سایت فروش اکانت</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .navbar-brand { font-weight: bold; color: #0d6efd !important; }
+        .account-card { transition: transform 0.3s; }
+        .account-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .badge-status { position: absolute; top: 10px; right: 10px; }
+        footer { background: #343a40; color: white; padding: 20px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">🎮 فروشگاه اکانت استیم</a>
+        <div class="d-flex">
+            <a href="login.html" class="btn btn-light me-2" id="authBtn">ورود / ثبت‌نام</a>
+            <a href="about.html" class="btn btn-outline-light me-2">درباره ما</a>
+            <a href="games.html" class="btn btn-outline-light me-2">بازی‌ها</a>
+            <a href="#" class="btn btn-warning position-relative" id="cartBtn">
+                🛒 سبد خرید
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">🔥 لیست اکانت‌های موجود</h2>
+    <div class="row" id="accountsContainer">
+        <!-- Accounts will be loaded here by JS -->
+    </div>
+</div>
+
+<footer class="text-center">
+    <p>© 2025 فروشگاه اکانت استیم - تمامی حقوق محفوظ است.</p>
+</footer>
+
+<script>
+    // Qwen - First Line of Code! 🚀
+    const accounts = [
+        { id: 1, game: "GTA V", price: 150000, level: 120, status: "available", desc: "اکانت VIP با تمام DLC" },
+        { id: 2, game: "Rust", price: 85000, level: 45, status: "available", desc: "اکانت راست با آیتم‌های نادر" },
+        { id: 3, game: "CS2", price: 200000, level: 200, status: "sold", desc: "اکانت قدیمی با اسنیپرهای نفیس" },
+        { id: 4, game: "PUBG", price: 90000, level: 80, status: "available", desc: "اکانت کانتر با چندین اسکین نفیس" },
+        { id: 5, game: "Red Dead Redemption 2", price: 180000, level: 75, status: "available", desc: "اکانت RDR2 با تمام ماموریت‌ها" },
+        { id: 6, game: "Elden Ring", price: 160000, level: 150, status: "available", desc: "اکانت الن رینگ با تمام بوس‌ها شکست داده شده" },
+        { id: 7, game: "The Witcher 3", price: 120000, level: 100, status: "available", desc: "اکانت ویچر با تمام DLC و آیتم‌های نفیس" },
+        { id: 8, game: "Dota 2", price: 75000, level: 300, status: "available", desc: "اکانت دوتا با 50 قهرمان باز کرده" },
+        { id: 9, game: "Apex Legends", price: 65000, level: 60, status: "sold", desc: "اکانت ایپکس با تمام لجندز" },
+        { id: 10, game: "FIFA 24", price: 110000, level: 40, status: "available", desc: "اکانت فیفا با تیم 95+" },
+    ];
+
+    function loadAccounts() {
+        const container = document.getElementById('accountsContainer');
+        container.innerHTML = '';
+        accounts.forEach(acc => {
+            const badgeClass = acc.status === 'available' ? 'bg-success' : 'bg-secondary';
+            const disabled = acc.status !== 'available' ? 'disabled' : '';
+            container.innerHTML += `
+                <div class="col-md-4 mb-4">
+                    <div class="card account-card">
+                        <div class="position-relative">
+                            <img src="https://via.placeholder.com/300x200?text=${acc.game}" class="card-img-top" alt="${acc.game}">
+                            <span class="badge badge-status ${badgeClass}">${acc.status === 'available' ? 'موجود' : 'ناموجود'}</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">${acc.game}</h5>
+                            <p class="card-text"><small>سطح: ${acc.level}</small><br>${acc.desc}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong class="text-danger">${acc.price.toLocaleString()} تومان</strong>
+                                <button class="btn btn-sm btn-primary ${disabled}" onclick="addToCart(${acc.id})">➕ افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function addToCart(id) {
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const account = accounts.find(a => a.id === id);
+        if (account && !cart.some(item => item.id === id)) {
+            cart.push(account);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('✅ اکانت به سبد خرید اضافه شد!');
+        } else {
+            alert('⚠️ این اکانت قبلاً اضافه شده یا ناموجود است.');
+        }
+    }
+
+    function updateCartCount() {
+        const count = JSON.parse(localStorage.getItem('cart') || '[]').length;
+        document.getElementById('cartCount').innerText = count;
+    }
+
+    function checkAuth() {
+        const user = localStorage.getItem('user');
+        const btn = document.getElementById('authBtn');
+        if (user) {
+            btn.innerText = 'خروج';
+            btn.onclick = logout;
+        } else {
+            btn.onclick = () => window.location.href = 'login.html';
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        location.reload();
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        loadAccounts();
+        updateCartCount();
+        checkAuth();
+    });
+</script>
+
+</body>
+</html>

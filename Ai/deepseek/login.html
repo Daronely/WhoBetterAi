@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود / ثبت‌نام | استیم مارکت</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 400px);
+            padding: 60px 20px;
+        }
+        
+        .auth-box {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--light-gray);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: var(--highlight-color);
+            border-bottom-color: var(--highlight-color);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            color: var(--text-color);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--highlight-color);
+            box-shadow: 0 0 0 2px rgba(233, 69, 96, 0.2);
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--highlight-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        
+        .auth-btn:hover {
+            background-color: #d43c57;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--light-gray);
+        }
+        
+        .auth-footer a {
+            color: var(--highlight-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .admin-login-note {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- نوار ناوبری -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fab fa-steam"></i>
+                <span>استیم مارکت</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> خانه</a>
+                <a href="games.html" class="nav-link"><i class="fas fa-gamepad"></i> بازی‌ها</a>
+                <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> درباره ما</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="user-section">
+                    <a href="login.html" class="btn-login active"><i class="fas fa-sign-in-alt"></i> ورود</a>
+                    <a href="login.html?action=signup" class="btn-signup"><i class="fas fa-user-plus"></i> ثبت‌نام</a>
+                </div>
+                <a href="admin.html" class="admin-link"><i class="fas fa-user-shield"></i> ادمین</a>
+            </div>
+            
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- بخش احراز هویت -->
+    <section class="auth-container">
+        <div class="auth-box">
+            <h2 class="auth-title">ورود / ثبت‌نام</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">ورود</div>
+                <div class="auth-tab" data-tab="signup">ثبت‌نام</div>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginUsername" class="form-label">نام کاربری</label>
+                    <input type="text" id="loginUsername" class="form-input" placeholder="نام کاربری خود را وارد کنید" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">رمز عبور</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="رمز عبور خود را وارد کنید" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="rememberMe"> مرا به خاطر بسپار
+                    </label>
+                </div>
+                
+                <button type="submit" class="auth-btn">ورود به حساب</button>
+                
+                <div class="auth-footer">
+                    <a href="#">رمز عبور خود را فراموش کرده‌اید؟</a>
+                </div>
+            </form>
+            
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupUsername" class="form-label">نام کاربری</label>
+                    <input type="text" id="signupUsername" class="form-input" placeholder="یک نام کاربری انتخاب کنید" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail" class="form-label">ایمیل</label>
+                    <input type="email" id="signupEmail" class="form-input" placeholder="ایمیل خود را وارد کنید" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword" class="form-label">رمز عبور</label>
+                    <input type="password" id="signupPassword" class="form-input" placeholder="یک رمز عبور قوی انتخاب کنید" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">تکرار رمز عبور</label>
+                    <input type="password" id="confirmPassword" class="form-input" placeholder="رمز عبور را مجدداً وارد کنید" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="agreeTerms" required> 
+                        با <a href="#">قوانین و شرایط</a> سایت موافقم
+                    </label>
+                </div>
+                
+                <button type="submit" class="auth-btn">ثبت‌نام</button>
+            </form>
+            
+            <div class="admin-login-note">
+                <p>برای ورود به پنل ادمین از لینک <a href="admin.html">ادمین</a> در منو استفاده کنید</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>استیم مارکت</h3>
+                    <p>مرجع تخصصی فروش اکانت‌های استیم با بیش از ۵ سال سابقه فعالیت و هزاران مشتری راضی</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>لینک‌های مفید</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="games.html">بازی‌ها</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="login.html">ورود / ثبت‌نام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تماس با ما</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> ۰۹۱۲XXX۱۲۳۴</li>
+                        <li><i class="fas fa-envelope"></i> info@steammarket.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> تهران، خیابان آزادی</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>کلیه حقوق این سایت متعلق به استیم مارکت می‌باشد. © ۱۴۰۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // فعال‌سازی تب‌ها
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // حذف active از همه تب‌ها
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // اضافه کردن active به تب کلیک شده
+                    this.classList.add('active');
+                    
+                    // نمایش فرم مربوطه
+                    forms.forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === tabId + 'Form') {
+                            form.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // بررسی پارامتر URL برای نمایش فرم ثبت‌نام
+            const urlParams = new URLSearchParams(window.location.search);
+            const action = urlParams.get('action');
+            
+            if (action === 'signup') {
+                document.querySelector('[data-tab="signup"]').click();
+            }
+            
+            // مدیریت ارسال فرم ورود
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (username && password) {
+                    alert('ورود موفقیت‌آمیز بود!');
+                    // در حالت واقعی اینجا باید به سرور درخواست ارسال شود
+                }
+            });
+            
+            // مدیریت ارسال فرم ثبت‌نام
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('signupUsername').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('رمز عبور و تکرار آن مطابقت ندارند!');
+                    return;
+                }
+                
+                if (username && email && password) {
+                    alert('ثبت‌نام موفقیت‌آمیز بود! اکنون می‌توانید وارد شوید.');
+                    document.querySelector('[data-tab="login"]').click();
+                }
+            });
+            
+            // تنظیم منوی موبایل
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+                
+                navLinks.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                    });
+                });
+            }
+            
+            // به‌روزرسانی شماره سبد خرید
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        });
+    </script>
+</body>
+</html>

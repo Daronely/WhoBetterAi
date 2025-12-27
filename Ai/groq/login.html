@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>ورود</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h2>ورود به حساب</h2>
+  <form onsubmit="login(event)">
+    <input type="text" id="username" placeholder="نام کاربری" required />
+    <input type="password" id="password" placeholder="رمز عبور" required />
+    <button type="submit">ورود</button>
+  </form>
+  <script>
+    function login(e) {
+      e.preventDefault();
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+      if (u === 'admin' && p === 'admin') {
+        window.location.href = 'admin.html';
+      } else {
+        alert('نام کاربری یا رمز اشتباه است.');
+      }
+    }
+  </script>
+</body>
+</html>

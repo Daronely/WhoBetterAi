@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Shop | فروشگاه اکانت استیم</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #22d3ee;
+            --accent: #f43f5e;
+            --dark: #0f0f23;
+            --darker: #080814;
+            --card: #1a1a2e;
+            --card-hover: #252542;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(244, 63, 94, 0.05) 0%, transparent 50%);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 20, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--text-muted);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-btn {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: var(--card);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text);
+            font-size: 20px;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 30px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 80px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-top: 8px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: var(--card);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50px;
+            padding: 5px 20px;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 15px;
+            width: 100%;
+            padding: 10px 0;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-box i {
+            color: var(--text-muted);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+        }
+
+        .product-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-hot {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-sale {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-new {
+            background: var(--warning);
+            color: black;
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        }
+
+        .product-genre {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-title .steam-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .meta-item i {
+            color: var(--primary);
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-old {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .price-current {
+            font-size: 26px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-current span {
+            font-size: 14px;
+        }
+
+        .add-to-cart {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .about-list i {
+            width: 30px;
+            height: 30px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            padding: 80px 30px 30px;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin: 20px 0;
+            line-height: 1.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: var(--card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--darker);
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-muted);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -450px;
+            width: 450px;
+            max-width: 100%;
+            height: 100%;
+            background: var(--card);
+            z-index: 2001;
+            transition: left 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            left: 0;
+        }
+
+        .cart-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .cart-empty i {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 18px;
+            padding: 10px;
+        }
+
+        .cart-footer {
+            padding: 25px 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--darker);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .cart-total span:last-child {
+            color: var(--secondary);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 100px auto 50px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .admin-title {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .admin-stat-card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .admin-stat-card h4 {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .admin-stat-card .value {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .admin-table-container {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .admin-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .admin-table tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-actions button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+        }
+
+        .btn-delete {
+            background: rgba(244, 63, 94, 0.2);
+            color: var(--accent);
+        }
+
+        /* Game Detail Modal */
+        .game-modal {
+            max-width: 800px;
+        }
+
+        .game-modal-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .game-modal-image {
+            width: 300px;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .game-modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-modal-info h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .game-modal-info p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .game-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .game-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .game-feature i {
+            color: var(--primary);
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--card);
+            padding: 20px 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            animation: slideIn 0.3s ease;
+            min-width: 300px;
+        }
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        .toast.success i {
+            color: var(--success);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .game-modal-header {
+                flex-direction: column;
+            }
+
+            .game-modal-image {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            z-index: 5000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .loading-screen.hide {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(99, 102, 241, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <div class="loading-text">در حال بارگذاری...</div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">
+                    <i class="fab fa-steam"></i>
+                </div>
+                <span class="logo-text">Steam Shop</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-page="home" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> خانه
+                </a>
+                <a href="#" class="nav-link" data-page="products" onclick="showPage('products')">
+                    <i class="fas fa-gamepad"></i> اکانت‌ها
+                </a>
+                <a href="#" class="nav-link" data-page="games" onclick="showPage('games')">
+                    <i class="fas fa-ghost"></i> بازی‌ها
+                </a>
+                <a href="#" class="nav-link" data-page="about" onclick="showPage('about')">
+                    <i class="fas fa-info-circle"></i> درباره ما
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">
+                    <i class="fas fa-sign-in-alt"></i> ورود
+                </button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">
+                    <i class="fas fa-user-plus"></i> ثبت‌نام
+                </button>
+                <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <div class="page-section active" id="homePage">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-bolt"></i>
+                        پرفروش‌ترین سایت فروش اکانت در ایران
+                    </div>
+                    <h1 class="hero-title">
+                        اکانت‌های <span>استیم</span><br>
+                        با بهترین قیمت
+                    </h1>
+                    <p class="hero-desc">
+                        با اطمینان خاطر، بهترین اکانت‌های استیم را با گارانتی تعویض و پشتیبانی ۲۴ ساعته از ما خریداری کنید
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="showPage('products')">
+                            <i class="fas fa-shopping-bag"></i>
+                            مشاهده اکانت‌ها
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('about')">
+                            <i class="fas fa-play"></i>
+                            درباره ما
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">۱۵۰۰+</div>
+                            <div class="stat-label">اکانت فروخته شده</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">۲۴/۷</div>
+                            <div class="stat-label">پشتیبانی آنلاین</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">۹۸٪</div>
+                            <div class="stat-label">رضایت مشتریان</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">۲۰۰+</div>
+                            <div class="stat-label">بازی موجود</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">پرفروش‌ترین <span>اکانت‌ها</span></h2>
+                    <p class="section-desc">بهترین و محبوب‌ترین اکانت‌های استیم را همین الان تهیه کنید</p>
+                </div>
+
+                <div class="products-grid" id="featuredProducts">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">چرا <span>ما</span>؟</h2>
+                    <p class="section-desc">دلایلی که باعث می‌شود ما بهترین انتخاب شما باشیم</p>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">گارانتی ۱۰۰٪</h3>
+                        <p class="feature-desc">تمامی اکانت‌ها دارای گارانتی تعویض هستند. در صورت هرگونه مشکل، اکانت شما تعویض می‌شود.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="feature-title">پشتیبانی ۲۴/۷</h3>
+                        <p class="feature-desc">تیم پشتیبانی ما ۲۴ ساعته و ۷ روز هفته آماده پاسخگویی به سوالات شما است.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">تحویل فوری</h3>
+                        <p class="feature-desc">پس از پرداخت، اطلاعات اکانت بلافاصله برای شما ارسال می‌شود.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <h3 class="feature-title">قیمت مناسب</h3>
+                        <p class="feature-desc">بهترین قیمت‌های بازار را در سایت ما پیدا کنید. تخفیف‌های ویژه برای خریداران.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Products Page -->
+        <div class="page-section" id="productsPage">
+            <section class="section" style="padding-top: 120px;">
+                <div class="section-header">
+                    <h2 class="section-title">همه <span>اکانت‌ها</span></h2>
+                    <p class="section-desc">لیست کامل اکانت‌های موجود</p>
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterProducts('all')">همه</button>
+                    <button class="filter-btn" onclick="filterProducts('action')">اکشن</button>
+                    <button class="filter-btn" onclick="filterProducts('rpg')">RPG</button>
+                    <button class="filter-btn" onclick="filterProducts('adventure')">ماجراجویی</button>
+                    <button class="filter-btn" onclick="filterProducts('horror')">ترسناک</button>
+                    <button class="filter-btn" onclick="filterProducts('sport')">ورزشی</button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="جستجوی بازی..." id="searchInput" oninput="searchProducts()">
+                    </div>
+                </div>
+
+                <div class="products-grid" id="allProducts">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Games Page -->
+        <div class="page-section" id="gamesPage">
+            <section class="section" style="padding-top: 120px;">
+                <div class="section-header">
+                    <h2 class="section-title">معرفی <span>بازی‌ها</span></h2>
+                    <p class="section-desc">اطلاعات کامل درباره بازی‌های موجود در سایت</p>
+                </div>
+
+                <div class="products-grid" id="gamesInfo">
+                    <!-- Games info will be loaded here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div class="page-section" id="aboutPage">
+            <section class="section" style="padding-top: 120px;">
+                <div class="section-header">
+                    <h2 class="section-title">درباره <span>ما</span></h2>
+                    <p class="section-desc">با ما بیشتر آشنا شوید</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-content">
+                        <h3>Steam Shop - معتبرترین فروشگاه اکانت استیم</h3>
+                        <p>
+                            فروشگاه Steam Shop از سال ۱۳۹۸ فعالیت خود را در زمینه فروش اکانت‌های استیم آغاز کرده است. ما با هدف ارائه بهترین خدمات به گیمرهای ایرانی، اکانت‌هایی با کیفیت بالا و قیمت مناسب ارائه می‌دهیم.
+                        </p>
+                        <p>
+                            تمامی اکانت‌های ما دارای گارانتی تعویض بوده و تیم پشتیبانی ما به صورت ۲۴ ساعته آماده پاسخگویی به سوالات شما عزیزان است.
+                        </p>
+                        <ul class="about-list">
+                            <li>
+                                <i class="fas fa-check"></i>
+                                بیش از ۵ سال تجربه در فروش اکانت
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                گارانتی تعویض برای تمامی اکانت‌ها
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                پشتیبانی ۲۴ ساعته و ۷ روز هفته
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                تحویل فوری پس از پرداخت
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                قیمت‌های رقابتی و مناسب
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                امکان پرداخت با تمامی درگاه‌های بانکی
+                            </li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="showPage('products')">
+                            <i class="fas fa-shopping-bag"></i>
+                            مشاهده محصولات
+                        </button>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Gaming Setup">
+                    </div>
+                </div>
+
+                <div class="features" style="margin-top: 80px;">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="feature-title">۱۵۰۰+ مشتری</h3>
+                        <p class="feature-desc">بیش از ۱۵۰۰ مشتری راضی از خدمات ما</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="feature-title">۲۰۰+ بازی</h3>
+                        <p class="feature-desc">اکانت‌هایی با بیش از ۲۰۰ بازی مختلف</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="feature-title">امتیاز ۴.۹</h3>
+                        <p class="feature-desc">امتیاز ۴.۹ از ۵ از طرف مشتریان</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h1 class="admin-title">
+                    <i class="fas fa-crown" style="color: var(--warning);"></i>
+                    پنل مدیریت
+                </h1>
+                <button class="btn btn-accent" onclick="logoutAdmin()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    خروج
+                </button>
+            </div>
+
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <h4>کل فروش</h4>
+                    <div class="value">۱۲,۵۰۰,۰۰۰</div>
+                    <small style="color: var(--success);">+۱۵٪ نسبت به ماه قبل</small>
+                </div>
+                <div class="admin-stat-card">
+                    <h4>سفارشات امروز</h4>
+                    <div class="value">۲۳</div>
+                    <small style="color: var(--success);">+۵ سفارش جدید</small>
+                </div>
+                <div class="admin-stat-card">
+                    <h4>کاربران فعال</h4>
+                    <div class="value">۱,۲۳۴</div>
+                    <small style="color: var(--text-muted);">۱۲ کاربر آنلاین</small>
+                </div>
+                <div class="admin-stat-card">
+                    <h4>موجودی اکانت</h4>
+                    <div class="value">۸۵</div>
+                    <small style="color: var(--warning);">۵ اکانت کم موجود</small>
+                </div>
+            </div>
+
+            <div class="admin-table-container">
+                <h3 style="margin-bottom: 20px;">
+                    <i class="fas fa-list"></i>
+                    سفارشات اخیر
+                </h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>شماره سفارش</th>
+                            <th>نام کاربر</th>
+                            <th>محصول</th>
+                            <th>مبلغ</th>
+                            <th>تاریخ</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#۱۰۰۱</td>
+                            <td>علی محمدی</td>
+                            <td>GTA V Premium</td>
+                            <td>۴۵۰,۰۰۰ تومان</td>
+                            <td>۱۴۰۳/۰۹/۱۵</td>
+                            <td><span class="status-badge status-active">تحویل شده</span></td>
+                            <td class="admin-actions">
+                                <button class="btn-edit"><i class="fas fa-eye"></i></button>
+                                <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#۱۰۰۲</td>
+                            <td>سارا احمدی</td>
+                            <td>Red Dead Redemption 2</td>
+                            <td>۶۵۰,۰۰۰ تومان</td>
+                            <td>۱۴۰۳/۰۹/۱۵</td>
+                            <td><span class="status-badge status-pending">در انتظار</span></td>
+                            <td class="admin-actions">
+                                <button class="btn-edit"><i class="fas fa-eye"></i></button>
+                                <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#۱۰۰۳</td>
+                            <td>محمد حسینی</td>
+                            <td>Cyberpunk 2077</td>
+                            <td>۳۵۰,۰۰۰ تومان</td>
+                            <td>۱۴۰۳/۰۹/۱۴</td>
+                            <td><span class="status-badge status-active">تحویل شده</span></td>
+                            <td class="admin-actions">
+                                <button class="btn-edit"><i class="fas fa-eye"></i></button>
+                                <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#۱۰۰۴</td>
+                            <td>زهرا کریمی</td>
+                            <td>Elden Ring</td>
+                            <td>۵۵۰,۰۰۰ تومان</td>
+                            <td>۱۴۰۳/۰۹/۱۴</td>
+                            <td><span class="status-badge status-active">تحویل شده</span></td>
+                            <td class="admin-actions">
+                                <button class="btn-edit"><i class="fas fa-eye"></i></button>
+                                <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#۱۰۰۵</td>
+                            <td>رضا نوری</td>
+                            <td>FIFA 24</td>
+                            <td>۴۸۰,۰۰۰ تومان</td>
+                            <td>۱۴۰۳/۰۹/۱۳</td>
+                            <td><span class="status-badge status-active">تحویل شده</span></td>
+                            <td class="admin-actions">
+                                <button class="btn-edit"><i class="fas fa-eye"></i></button>
+                                <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-table-container" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 20px;">
+                    <i class="fas fa-boxes"></i>
+                    مدیریت محصولات
+                </h3>
+                <button class="btn btn-primary" style="margin-bottom: 20px;">
+                    <i class="fas fa-plus"></i>
+                    افزودن محصول جدید
+                </button>
+                <table class="admin-table" id="adminProductsTable">
+                    <thead>
+                        <tr>
+                            <th>تصویر</th>
+                            <th>نام محصول</th>
+                            <th>دسته‌بندی</th>
+                            <th>قیمت</th>
+                            <th>موجودی</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductsBody">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="mainFooter">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">
+                        <i class="fab fa-steam"></i>
+                    </div>
+                    <span class="logo-text">Steam Shop</span>
+                </a>
+                <p>معتبرترین فروشگاه اکانت استیم در ایران. با بیش از ۵ سال تجربه در ارائه خدمات با کیفیت به گیمرهای عزیز.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">دسترسی سریع</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('home')">صفحه اصلی</a></li>
+                    <li><a href="#" onclick="showPage('products')">اکانت‌ها</a></li>
+                    <li><a href="#" onclick="showPage('games')">بازی‌ها</a></li>
+                    <li><a href="#" onclick="showPage('about')">درباره ما</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">دسته‌بندی‌ها</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('products'); filterProducts('action')">بازی‌های اکشن</a></li>
+                    <li><a href="#" onclick="showPage('products'); filterProducts('rpg')">بازی‌های RPG</a></li>
+                    <li><a href="#" onclick="showPage('products'); filterProducts('adventure')">ماجراجویی</a></li>
+                    <li><a href="#" onclick="showPage('products'); filterProducts('sport')">ورزشی</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تماس با ما</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope" style="margin-left: 10px; color: var(--primary);"></i> info@steamshop.ir</li>
+                    <li><i class="fas fa-phone" style="margin-left: 10px; color: var(--primary);"></i> ۰۲۱-۱۲۳۴۵۶۷۸</li>
+                    <li><i class="fab fa-telegram" style="margin-left: 10px; color: var(--primary);"></i> @SteamShopSupport</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ۱۴۰۳ Steam Shop - تمامی حقوق محفوظ است</p>
+            <p>طراحی شده با ❤️ توسط تیم Steam Shop</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-sign-in-alt" style="color: var(--primary);"></i>
+                ورود به حساب
+            </h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>نام کاربری یا ایمیل</label>
+                    <input type="text" class="form-control" id="loginUsername" placeholder="نام کاربری خود را وارد کنید" required>
+                </div>
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="رمز عبور خود را وارد کنید" required>
+                </div>
+                <button type="submit" class="btn btn-primary form-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    ورود
+                </button>
+            </form>
+            <p class="form-footer">
+                حساب کاربری ندارید؟ 
+                <a href="#" onclick="closeModal('loginModal'); openModal('registerModal');">ثبت‌نام کنید</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-user-plus" style="color: var(--secondary);"></i>
+                ثبت‌نام
+            </h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>نام و نام خانوادگی</label>
+                    <input type="text" class="form-control" placeholder="نام کامل خود را وارد کنید" required>
+                </div>
+                <div class="form-group">
+                    <label>ایمیل</label>
+                    <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید" required>
+                </div>
+                <div class="form-group">
+                    <label>نام کاربری</label>
+                    <input type="text" class="form-control" placeholder="یک نام کاربری انتخاب کنید" required>
+                </div>
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <input type="password" class="form-control" placeholder="رمز عبور خود را وارد کنید" required>
+                </div>
+                <button type="submit" class="btn btn-success form-btn">
+                    <i class="fas fa-user-plus"></i>
+                    ثبت‌نام
+                </button>
+            </form>
+            <p class="form-footer">
+                قبلاً ثبت‌نام کرده‌اید؟ 
+                <a href="#" onclick="closeModal('registerModal'); openModal('loginModal');">وارد شوید</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Game Detail Modal -->
+    <div class="modal-overlay" id="gameDetailModal">
+        <div class="modal game-modal">
+            <button class="modal-close" onclick="closeModal('gameDetailModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="game-modal-header">
+                <div class="game-modal-image">
+                    <img id="gameDetailImage" src="" alt="">
+                </div>
+                <div class="game-modal-info">
+                    <h2 id="gameDetailTitle"></h2>
+                    <p id="gameDetailDesc"></p>
+                    <div class="game-features" id="gameDetailFeatures">
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div class="product-price">
+                    <span class="price-current" id="gameDetailPrice"></span>
+                </div>
+                <button class="btn btn-primary" onclick="addToCartFromModal()">
+                    <i class="fas fa-cart-plus"></i>
+                    افزودن به سبد خرید
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="modal-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>
+                <i class="fas fa-shopping-cart"></i>
+                سبد خرید
+            </h3>
+            <button class="modal-close" onclick="toggleCart()" style="position: static;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>سبد خرید شما خالی است</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>مجموع:</span>
+                <span id="cartTotal">۰ تومان</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="checkout()">
+                <i class="fas fa-credit-card"></i>
+                تکمیل خرید
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                title: "GTA V Premium Edition",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
+                price: 450000,
+                oldPrice: 550000,
+                genre: "action",
+                badge: "hot",
+                description: "نسخه پریمیوم بازی GTA V شامل آیتم‌های اضافی و پول درون بازی",
+                features: ["آنلاین فعال", "گارانتی ۳۰ روزه", "تمام DLC ها", "لول بالا"]
+            },
+            {
+                id: 2,
+                title: "Red Dead Redemption 2",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+                price: 650000,
+                oldPrice: 800000,
+                genre: "adventure",
+                badge: "sale",
+                description: "اکانت کامل RDR2 با استوری مود و آنلاین",
+                features: ["آنلاین فعال", "گارانتی ۳۰ روزه", "استوری کامل", "آیتم‌های ویژه"]
+            },
+            {
+                id: 3,
+                title: "Cyberpunk 2077",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+                price: 350000,
+                oldPrice: 450000,
+                genre: "rpg",
+                badge: "new",
+                description: "نسخه آپدیت شده Cyberpunk 2077 با تمام پچ‌ها",
+                features: ["نسخه کامل", "گارانتی ۳۰ روزه", "تمام آپدیت‌ها", "DLC Phantom Liberty"]
+            },
+            {
+                id: 4,
+                title: "Elden Ring",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+                price: 550000,
+                oldPrice: 650000,
+                genre: "rpg",
+                badge: "hot",
+                description: "اکانت بازی Elden Ring با کاراکتر لول بالا",
+                features: ["لول ۱۵۰+", "گارانتی ۳۰ روزه", "آیتم‌های نادر", "کلاس‌های مختلف"]
+            },
+            {
+                id: 5,
+                title: "FIFA 24",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/2195250/header.jpg",
+                price: 480000,
+                oldPrice: 580000,
+                genre: "sport",
+                badge: "new",
+                description: "اکانت FIFA 24 با تیم Ultimate قوی",
+                features: ["تیم ۸۹ OVR", "سکه فراوان", "بازیکنان لجند", "گارانتی ۳۰ روزه"]
+            },
+            {
+                id: 6,
+                title: "Resident Evil 4 Remake",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg",
+                price: 420000,
+                oldPrice: 520000,
+                genre: "horror",
+                badge: "sale",
+                description: "نسخه ریمیک Resident Evil 4",
+                features: ["نسخه کامل", "گارانتی ۳۰ روزه", "تمام آنلاک‌ها", "سیو کامل"]
+            },
+            {
+                id: 7,
+                title: "Hogwarts Legacy",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg",
+                price: 520000,
+                oldPrice: 620000,
+                genre: "rpg",
+                badge: "hot",
+                description: "اکانت Hogwarts Legacy با پیشرفت کامل",
+                features: ["لول Max", "گارانتی ۳۰ روزه", "تمام طلسم‌ها", "کوئست‌های کامل"]
+            },
+            {
+                id: 8,
+                title: "God of War (2018)",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg",
+                price: 380000,
+                oldPrice: 480000,
+                genre: "action",
+                badge: "sale",
+                description: "نسخه PC بازی God of War",
+                features: ["نسخه کامل", "گارانتی ۳۰ روزه", "تمام آنلاک‌ها", "New Game+"]
+            },
+            {
+                id: 9,
+                title: "The Witcher 3: Wild Hunt",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+                price: 280000,
+                oldPrice: 350000,
+                genre: "rpg",
+                badge: null,
+                description: "نسخه کامل GOTY با تمام DLC ها",
+                features: ["تمام DLC ها", "گارانتی ۳۰ روزه", "سیو کامل", "Next-Gen Update"]
+            },
+            {
+                id: 10,
+                title: "Assassin's Creed Valhalla",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/header.jpg",
+                price: 450000,
+                oldPrice: 550000,
+                genre: "action",
+                badge: null,
+                description: "اکانت کامل AC Valhalla با DLC ها",
+                features: ["تمام DLC ها", "گارانتی ۳۰ روزه", "پیشرفت ۱۰۰٪", "آیتم‌های ویژه"]
+            },
+            {
+                id: 11,
+                title: "Dead Space Remake",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1693980/header.jpg",
+                price: 390000,
+                oldPrice: 490000,
+                genre: "horror",
+                badge: "new",
+                description: "ریمیک بازی کلاسیک Dead Space",
+                features: ["نسخه کامل", "گارانتی ۳۰ روزه", "تمام آنلاک‌ها", "سیو کامل"]
+            },
+            {
+                id: 12,
+                title: "Forza Horizon 5",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg",
+                price: 520000,
+                oldPrice: 620000,
+                genre: "sport",
+                badge: "hot",
+                description: "اکانت Forza Horizon 5 با ماشین‌های خاص",
+                features: ["۵۰۰+ ماشین", "گارانتی ۳۰ روزه", "پول فراوان", "تمام DLC ها"]
+            }
+        ];
+
+        // Cart
+        let cart = [];
+        let currentGame = null;
+
+        // Initialize
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hide');
+            }, 1500);
+
+            createParticles();
+            renderProducts();
+            updateCart();
+        };
+
+        // Create Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Render Products
+        function renderProducts(filter = 'all', search = '') {
+            const featuredContainer = document.getElementById('featuredProducts');
+            const allContainer = document.getElementById('allProducts');
+            const gamesContainer = document.getElementById('gamesInfo');
+
+            let filteredProducts = products;
+
+            if (filter !== 'all') {
+                filteredProducts = products.filter(p => p.genre === filter);
+            }
+
+            if (search) {
+                filteredProducts = filteredProducts.filter(p => 
+                    p.title.toLowerCase().includes(search.toLowerCase())
+                );
+            }
+
+            const productHTML = (product) => `
+                <div class="product-card" onclick="showGameDetail(${product.id})">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.title}">
+                        ${product.badge ? `<span class="product-badge badge-${product.badge}">${
+                            product.badge === 'hot' ? '🔥 پرفروش' : 
+                            product.badge === 'sale' ? '💰 تخفیف' : '✨ جدید'
+                        }</span>` : ''}
+                        <div class="product-overlay">
+                            <span class="product-genre">${getGenreName(product.genre)}</span>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">
+                            <img src="https://store.steampowered.com/favicon.ico" class="steam-icon" alt="Steam">
+                            ${product.title}
+                        </h3>
+                        <p class="product-desc">${product.description}</p>
+                        <div class="product-meta">
+                            ${product.features.slice(0, 2).map(f => `
+                                <span class="meta-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    ${f}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                ${product.oldPrice ? `<span class="price-old">${formatPrice(product.oldPrice)}</span>` : ''}
+                                <span class="price-current">${formatPrice(product.price)} <span>تومان</span></span>
+                            </div>
+                            <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (featuredContainer) {
+                featuredContainer.innerHTML = products.slice(0, 6).map(productHTML).join('');
+            }
+
+            if (allContainer) {
+                allContainer.innerHTML = filteredProducts.map(productHTML).join('');
+            }
+
+            if (gamesContainer) {
+                gamesContainer.innerHTML = products.map(p => `
+                    <div class="product-card" onclick="showGameDetail(${p.id})">
+                        <div class="product-image">
+                            <img src="${p.image}" alt="${p.title}">
+                            <div class="product-overlay">
+                                <span class="product-genre">${getGenreName(p.genre)}</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">
+                                <img src="https://store.steampowered.com/favicon.ico" class="steam-icon" alt="Steam">
+                                ${p.title}
+                            </h3>
+                            <p class="product-desc">${p.description}</p>
+                            <div class="product-meta">
+                                ${p.features.map(f => `
+                                    <span class="meta-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        ${f}
+                                    </span>
+                                `).join('')}
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="event.stopPropagation(); addToCart(${p.id})">
+                                <i class="fas fa-cart-plus"></i>
+                                خرید اکانت
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Admin Products Table
+            const adminBody = document.getElementById('adminProductsBody');
+            if (adminBody) {
+                adminBody.innerHTML = products.map(p => `
+                    <tr>
+                        <td><img src="${p.image}" width="60" style="border-radius: 8px;"></td>
+                        <td>${p.title}</td>
+                        <td>${getGenreName(p.genre)}</td>
+                        <td>${formatPrice(p.price)} تومان</td>
+                        <td>۱۵</td>
+                        <td><span class="status-badge status-active">موجود</span></td>
+                        <td class="admin-actions">
+                            <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function getGenreName(genre) {
+            const genres = {
+                action: 'اکشن',
+                rpg: 'RPG',
+                adventure: 'ماجراجویی',
+                horror: 'ترسناک',
+                sport: 'ورزشی'
+            };
+            return genres[genre] || genre;
+        }
+
+        function formatPrice(price) {
+            return price.toLocaleString('fa-IR');
+        }
+
+        // Filter Products
+        function filterProducts(filter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(getGenreName(filter)) || 
+                    (filter === 'all' && btn.textContent.includes('همه'))) {
+                    btn.classList.add('active');
+                }
+            });
+            renderProducts(filter, document.getElementById('searchInput')?.value || '');
+        }
+
+        function searchProducts() {
+            const search = document.getElementById('searchInput').value;
+            renderProducts('all', search);
+        }
+
+        // Show Game Detail
+        function showGameDetail(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            currentGame = product;
+
+            document.getElementById('gameDetailImage').src = product.image;
+            document.getElementById('gameDetailTitle').textContent = product.title;
+            document.getElementById('gameDetailDesc').textContent = product.description;
+            document.getElementById('gameDetailPrice').innerHTML = `${formatPrice(product.price)} <span>تومان</span>`;
+            
+            document.getElementById('gameDetailFeatures').innerHTML = product.features.map(f => `
+                <div class="game-feature">
+                    <i class="fas fa-check-circle"></i>
+                    ${f}
+                </div>
+            `).join('');
+
+            openModal('gameDetailModal');
+        }
+
+        function addToCartFromModal() {
+            if (currentGame) {
+                addToCart(currentGame.id);
+                closeModal('gameDetailModal');
+            }
+        }
+
+        // Cart Functions
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                showToast('این محصول قبلاً به سبد خرید اضافه شده است', 'warning');
+                return;
+            }
+
+            cart.push({...product, quantity: 1});
+            updateCart();
+            showToast(`${product.title} به سبد خرید اضافه شد`, 'success');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+            showToast('محصول از سبد خرید حذف شد', 'success');
+        }
+
+        function updateCart() {
+            const cartBody = document.getElementById('cartBody');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+
+            cartCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>سبد خرید شما خالی است</p>
+                    </div>
+                `;
+            } else {
+                cartBody.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">${formatPrice(item.price)} تومان</div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotal.textContent = formatPrice(total) + ' تومان';
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('سبد خرید شما خالی است', 'warning');
+                return;
+            }
+            showToast('در حال انتقال به درگاه پرداخت...', 'success');
+        }
+
+        // Page Navigation
+        function showPage(page) {
+            // Hide admin panel
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('mainFooter').style.display = 'block';
+
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+
+            // Show selected page
+            const pageElement = document.getElementById(page + 'Page');
+            if (pageElement) {
+                pageElement.classList.add('active');
+            }
+
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            renderProducts();
+        }
+
+        // Modal Functions
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Handle Login
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (username === 'admin' && password === 'admin') {
+                closeModal('loginModal');
+                showAdminPanel();
+                showToast('خوش آمدید، ادمین عزیز!', 'success');
+            } else {
+                showToast('ورود موفقیت‌آمیز بود', 'success');
+                closeModal('loginModal');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            showToast('ثبت‌نام با موفقیت انجام شد', 'success');
+            closeModal('registerModal');
+        }
+
+        // Admin Panel
+        function showAdminPanel() {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('mainFooter').style.display = 'none';
+            renderProducts();
+        }
+
+        function logoutAdmin() {
+            showPage('home');
+            showToast('از پنل مدیریت خارج شدید', 'success');
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            // Implement mobile menu toggle
+        }
+
+        // Close modals on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

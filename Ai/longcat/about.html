@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>درباره ما | SteamShop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #111;
+      color: #eee;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .logo { font-size: 1.8rem; font-weight: 700; color: #00bfff; }
+    nav a { color: #ccc; text-decoration: none; margin: 0 1rem; }
+    .container { padding: 2rem; max-width: 900px; margin: 0 auto; }
+    h2 { color: #00bfff; text-align: center; margin: 2rem 0; }
+    .about-content {
+      background: #1e1e2f;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      line-height: 2;
+      text-align: justify;
+    }
+    .features {
+      margin: 2rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .feature {
+      background: #222;
+      padding: 1.2rem;
+      border-radius: 12px;
+      border-right: 4px solid #00bfff;
+    }
+    .feature h3 { color: #00bfff; margin-bottom: 0.5rem; }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      color: #aaa;
+      text-decoration: none;
+    }
+    .back-link:hover { color: #00bfff; }
+    @media (max-width: 768px) {
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🎮 SteamShop</div>
+    <nav>
+      <a href="index.html">خانه</a>
+      <a href="about.html">درباره ما</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="login.html">ورود / ثبت‌نام</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>درباره SteamShop</h2>
+    <div class="about-content">
+      <p>
+        <strong>SteamShop</strong> یک پلتفرم حرفه‌ای برای خرید و فروش اکانت‌های استیم با کیفیت بالا و تضمین امنیت است.
+        ما با تیمی از طراحان و توسعه‌دهندگان حرفه‌ای، یک محیط ایمن و شفاف را برای علاقه‌مندان به بازی‌های آنلاین آماده کرده‌ایم.
+      </p>
+      <p>
+        تمامی اکانت‌های موجود در سایت ما پیش از فروش توسط تیم تست شده و از وضعیت امنیتی و عملکرد آن اطمینان حاصل شده است.
+        همچنین، پشتیبانی 24 ساعته برای شما فعال است تا در هر لحظه به سوالات و نیازهایتان پاسخ دهیم.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <h3>✅ اکانت‌های تضمینی</h3>
+          <p>تمام اکانت‌ها پس از فروش بازنگری می‌شوند و دارای گارانتی 24 ساعه هستند.</p>
+        </div>
+        <div class="feature">
+          <h3>🔐 امنیت حساب</h3>
+          <p>اطلاعات شما به صورت کاملاً محرمانه نگهداری می‌شود و هیچ اطلاعاتی به شخص ثالث داده نمی‌شود.</p>
+        </div>
+        <div class="feature">
+          <h3>🎮 مجموعه کامل بازی‌ها</h3>
+          <p>از CS2 تا GTA V، Dota 2 و Valorant — بهترین بازی‌های رایج را در اختیار دارید.</p>
+        </div>
+        <div class="feature">
+          <h3>💬 پشتیبانی فوری</h3>
+          <p>تیم پشتیبانی ما همیشه آماده پاسخگویی به شماست.</p>
+        </div>
+      </div>
+    </div>
+    <a href="index.html" class="back-link">← بازگشت به صفحه اصلی</a>
+  </div>
+</body>
+</html>

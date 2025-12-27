@@ -1,0 +1,103 @@
+<!-- index.html: Home page with all accounts displayed -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروش اکانت‌های استیم - صفحه اصلی</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="games.html">درباره بازی‌ها</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="cart.html">سبد خرید</a></li>
+                <li><a href="login.html">ورود</a></li>
+                <li><a href="signup.html">ثبت‌نام</a></li>
+                <li><a href="admin.html">پنل ادمین</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="hero">
+            <h1>بهترین اکانت‌های استیم را بخرید!</h1>
+            <p>اکانت‌های اورجینال با بازی‌های محبوب. توضیح درباره سایت: ما یک پلتفرم حرفه‌ای برای فروش اکانت‌های استیم هستیم که امنیت و کیفیت را تضمین می‌کنیم.</p>
+        </section>
+        <section id="accounts">
+            <h2>لیست اکانت‌ها</h2>
+            <div class="account-grid">
+                <!-- Sample accounts -->
+                <div class="account-card">
+                    <h3>اکانت پایه</h3>
+                    <p>شامل 5 بازی محبوب مانند CS:GO و Dota 2</p>
+                    <p>قیمت: 100,000 تومان</p>
+                    <button onclick="addToCart('اکانت پایه', 100000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت حرفه‌ای</h3>
+                    <p>شامل 20 بازی مانند GTA V و Cyberpunk</p>
+                    <p>قیمت: 500,000 تومان</p>
+                    <button onclick="addToCart('اکانت حرفه‌ای', 500000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت VIP</h3>
+                    <p>شامل تمام بازی‌های جدید + اسکین‌ها</p>
+                    <p>قیمت: 1,000,000 تومان</p>
+                    <button onclick="addToCart('اکانت VIP', 1000000)">اضافه به سبد</button>
+                </div>
+                <!-- Add more accounts as needed, e.g., 10-20 for "کلی اکانت" -->
+                <div class="account-card">
+                    <h3>اکانت اقتصادی</h3>
+                    <p>شامل 3 بازی پایه</p>
+                    <p>قیمت: 50,000 تومان</p>
+                    <button onclick="addToCart('اکانت اقتصادی', 50000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت گیمینگ</h3>
+                    <p>شامل بازی‌های FPS</p>
+                    <p>قیمت: 200,000 تومان</p>
+                    <button onclick="addToCart('اکانت گیمینگ', 200000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت ادونچر</h3>
+                    <p>شامل بازی‌های ماجراجویی</p>
+                    <p>قیمت: 300,000 تومان</p>
+                    <button onclick="addToCart('اکانت ادونچر', 300000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت استراتژیک</h3>
+                    <p>شامل بازی‌های استراتژی</p>
+                    <p>قیمت: 400,000 تومان</p>
+                    <button onclick="addToCart('اکانت استراتژیک', 400000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت RPG</h3>
+                    <p>شامل بازی‌های نقش‌آفرینی</p>
+                    <p>قیمت: 600,000 تومان</p>
+                    <button onclick="addToCart('اکانت RPG', 600000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت ورزشی</h3>
+                    <p>شامل بازی‌های ورزشی</p>
+                    <p>قیمت: 250,000 تومان</p>
+                    <button onclick="addToCart('اکانت ورزشی', 250000)">اضافه به سبد</button>
+                </div>
+                <div class="account-card">
+                    <h3>اکانت هورر</h3>
+                    <p>شامل بازی‌های ترسناک</p>
+                    <p>قیمت: 350,000 تومان</p>
+                    <button onclick="addToCart('اکانت هورر', 350000)">اضافه به سبد</button>
+                </div>
+                <!-- And more if needed -->
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 سایت فروش اکانت استیم</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

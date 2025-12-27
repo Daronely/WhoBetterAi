@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>سبد خرید | SteamShop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #111;
+      color: #eee;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .logo { font-size: 1.8rem; font-weight: 700; color: #00bfff; }
+    nav a { color: #ccc; text-decoration: none; margin: 0 1rem; }
+    .container { padding: 2rem; max-width: 900px; margin: 0 auto; }
+    h2 { color: #00bfff; text-align: center; margin-bottom: 2rem; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e1e2f;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .item-info { flex: 1; }
+    .item-name { font-size: 1.1rem; font-weight: 700; }
+    .item-price { color: #00bfff; font-size: 1.1rem; }
+    .remove-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .remove-btn:hover { background: #e74c3c; }
+    .cart-total {
+      text-align: left;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 2rem 0;
+      color: #2ecc71;
+    }
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background: #00bfff;
+      color: white;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .checkout-btn:hover { background: #009acd; }
+    .empty-cart {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #aaa;
+      margin: 3rem 0;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #aaa;
+      text-decoration: none;
+    }
+    .back-link:hover { color: #00bfff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🎮 SteamShop</div>
+    <nav>
+      <a href="index.html">خانه</a>
+      <a href="about.html">درباره ما</a>
+      <a href="cart.html">سبد خرید (<span id="cart-count">0</span>)</a>
+      <a href="login.html">ورود / ثبت‌نام</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>سبد خرید شما</h2>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="total-price"></div>
+    <button class="checkout-btn" onclick="checkout()">تسویه حساب</button>
+    <a href="index.html" class="back-link">← ادامه خرید</a>
+  </div>
+
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const container = document.getElementById('cart-items');
+      const totalEl = document.getElementById('total-price');
+      document.getElementById('cart-count').textContent = cart.length;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="empty-cart">سبد خرید شما خالی است!</div>';
+        totalEl.textContent = '';
+        return;
+      }
+
+      container.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += parseInt(item.price);
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="item-info">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">${parseInt(item.price).toLocaleString()} تومان</div>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${i})">حذف</button>
+        `;
+        container.appendChild(div);
+      });
+      totalEl.textContent = `مجموع: ${total.toLocaleString()} تومان`;
+    }
+
+    function removeFromCart(i) {
+      let cart = JSON.parse(localStorage.getItem('cart'));
+      cart.splice(i, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function checkout() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      if (cart.length === 0) return alert("سبد خالی است!");
+      alert("تسویه حساب انجام شد! (در واقعیت: اتصال به درگاه پرداخت)");
+      localStorage.removeItem('cart');
+      renderCart();
+      setTimeout(() => window.location.href = "index.html", 1500);
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

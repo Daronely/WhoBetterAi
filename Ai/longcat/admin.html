@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>پنل ادمین | SteamShop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #111;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-panel {
+      background: #1e1e2f;
+      padding: 2rem 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 500px;
+    }
+    h2 { color: #00bfff; text-align: center; margin-bottom: 2rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    label { display: block; margin-bottom: 0.5rem; }
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #111;
+      color: white;
+      font-size: 1rem;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    button {
+      width: 100%;
+      padding: 0.9rem;
+      background: #00bfff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #009acd; }
+    .logout-btn {
+      background: #ff6b6b;
+      margin-top: 1rem;
+    }
+    .logout-btn:hover { background: #e74c3c; }
+    .error { color: #ff6b6b; text-align: center; margin: 1rem 0; }
+    .success { color: #2ecc71; text-align: center; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <div class="admin-panel" id="login-panel">
+    <h2>ورود ادمین</h2>
+    <div class="form-group">
+      <label>نام کاربری</label>
+      <input type="text" id="admin-username" placeholder="admin" />
+    </div>
+    <div class="form-group">
+      <label>رمز عبور</label>
+      <input type="password" id="admin-password" placeholder="admin" />
+    </div>
+    <button onclick="adminLogin()">ورود به پنل</button>
+    <div class="error" id="admin-error"></div>
+  </div>
+
+  <div class="admin-panel" id="admin-dashboard" style="display: none;">
+    <h2>پنل مدیریت</h2>
+    <div class="success" id="success-msg"></div>
+    <div class="form-group">
+      <label>نام اکانت</label>
+      <input type="text" id="acc-name" placeholder="مثال: اکانت CS2" />
+    </div>
+    <div class="form-group">
+      <label>تصویر (لینک)</label>
+      <input type="url" id="acc-img" placeholder="https://..." />
+    </div>
+    <div class="form-group">
+      <label>توضیحات</label>
+      <textarea id="acc-desc" placeholder="توضیحات اکانت..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>قیمت (تومان)</label>
+      <input type="number" id="acc-price" placeholder="مثال: 95000" />
+    </div>
+    <div class="form-group">
+      <label>برچسب (اختیاری)</label>
+      <input type="text" id="acc-badge" placeholder="مثال: محبوب" />
+    </div>
+    <button onclick="addAccount()">افزودن اکانت</button>
+    <button class="logout-btn" onclick="logout()">خروج از پنل</button>
+  </div>
+
+  <script>
+    function adminLogin() {
+      const u = document.getElementById('admin-username').value;
+      const p = document.getElementById('admin-password').value;
+      const err = document.getElementById('admin-error');
+      if (u === 'admin' && p === 'admin') {
+        document.getElementById('login-panel').style.display = 'none';
+        document.getElementById('admin-dashboard').style.display = 'block';
+        err.textContent = '';
+      } else {
+        err.textContent = 'نام کاربری یا رمز عبور اشتباه است!';
+      }
+    }
+
+    function addAccount() {
+      const name = document.getElementById('acc-name').value;
+      const img = document.getElementById('acc-img').value;
+      const desc = document.getElementById('acc-desc').value;
+      const price = document.getElementById('acc-price').value;
+      const badge = document.getElementById('acc-badge').value;
+      const msg = document.getElementById('success-msg');
+
+      if (!name || !img || !desc || !price) {
+        msg.textContent = ''; msg.className = 'error'; msg.textContent = 'همه فیلدها الزامی هستند!';
+        return;
+      }
+
+      let accounts = JSON.parse(localStorage.getItem('admin_accounts') || '[]');
+      accounts.push({
+        id: Date.now(),
+        name, img, desc, price, badge
+      });
+      localStorage.setItem('admin_accounts', JSON.stringify(accounts));
+      msg.textContent = ''; msg.className = 'success'; msg.textContent = 'اکانت با موفقیت افزوده شد!';
+      document.getElementById('acc-name').value = '';
+      document.getElementById('acc-img').value = '';
+      document.getElementById('acc-desc').value = '';
+      document.getElementById('acc-price').value = '';
+      document.getElementById('acc-badge').value = '';
+    }
+
+    function logout() {
+      if (confirm("آیا مطمئنید می‌خواهید خارج شوید؟")) {
+        document.getElementById('admin-dashboard').style.display = 'none';
+        document.getElementById('login-panel').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  font-family: 'Tahoma', sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  direction: rtl;
+}
+
+header {
+  background: #111;
+  padding: 20px;
+  text-align: center;
+}
+
+nav a {
+  margin: 0 10px;
+  color: #0af;
+  text-decoration: none;
+}
+
+main {
+  padding: 20px;
+}
+
+.accounts {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 10px;
+  width: 250px;
+  box-shadow: 0 0 10px #0af;
+}
+
+button {
+  background: #0af;
+  border: none;
+  padding: 10px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #08c;
+}

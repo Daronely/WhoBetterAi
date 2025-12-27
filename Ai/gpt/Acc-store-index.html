@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>فروشگاه اکانت - Demo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#06b6d4;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box;font-family:Vazirmatn,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{margin:0;background:linear-gradient(180deg,#071028 0%, #061226 100%);color:#e6eef6;min-height:100vh}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(90deg, rgba(6,182,212,0.06), rgba(255,255,255,0.02));backdrop-filter: blur(6px);position:sticky;top:0;z-index:50}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin:0 8px;font-size:14px}
+    nav a.active{color:#fff}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--accent);color:#042027;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:var(--muted)}
+
+    main{padding:20px}
+    .container{max-width:1100px;margin:0 auto}
+    .hero{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+    .search{flex:1;display:flex;gap:10px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:#eaf6fb}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    .card h3{margin:8px 0 4px;font-size:16px}
+    .price{font-weight:700;color:var(--accent)}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{padding:24px;text-align:center;color:var(--muted)}
+
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:100;display:none}
+    .modal.show{display:flex}
+    .panel{background:#071627;padding:18px;border-radius:12px;min-width:320px;max-width:880px;width:95%;color:#eaf6fb}
+
+    /* cart */
+    .cart-list{display:flex;flex-direction:column;gap:10px}
+    .cart-item{display:flex;gap:12px;align-items:center;border-radius:8px;padding:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .cart-item img{width:56px;height:40px;object-fit:cover;border-radius:6px}
+
+    /* admin */
+    .admin-grid{display:grid;grid-template-columns:1fr 320px;gap:12px}
+    textarea{width:100%;min-height:80px;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit}
+
+    /* responsive */
+    @media (max-width:720px){.hero{flex-direction:column;align-items:stretch}.admin-grid{grid-template-columns:1fr} .card img{height:140px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AC</div>
+      <div>
+        <div style="font-weight:700">فروشگاه اکانت - نسخه دمو</div>
+        <div class="small">محصولات: اکانت‌های استیم (demo)</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#" data-link="home" class="active">خانه</a>
+      <a href="#" data-link="games">بازی‌ها</a>
+      <a href="#" data-link="about">درباره ما</a>
+      <a href="#" data-link="cart">سبد خرید (<span id="cart-count">0</span>)</a>
+      <a href="#" data-link="admin">پنل ادمین</a>
+    </nav>
+    <div class="controls">
+      <div id="user-area">
+        <button class="ghost" id="btn-login">ورود / ثبت‌نام</button>
+      </div>
+      <button class="btn" id="btn-new-account">بازنشانی دموی آفلاین</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Home -->
+      <section id="home" class="page">
+        <div class="hero">
+          <div class="search">
+            <input id="search" placeholder="جستجوی بازی یا اکانت..." />
+            <select id="filter-game">
+              <option value="">همه بازی‌ها</option>
+            </select>
+            <select id="sort">
+              <option value="new">جدیدترین</option>
+              <option value="price-asc">قیمت صعودی</option>
+              <option value="price-desc">قیمت نزولی</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="ghost" id="btn-refresh">تازه‌سازی</button>
+          </div>
+        </div>
+        <div id="accounts-grid" class="grid">
+          <!-- cards injected here -->
+        </div>
+      </section>
+
+      <!-- Games -->
+      <section id="games" class="page" style="display:none">
+        <h2>بازی‌های موجود</h2>
+        <div id="games-list" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="page" style="display:none">
+        <h2>درباره ما</h2>
+        <p class="small">این نسخه یک دموی HTML/JS بدون سرور است. همه داده‌ها در مرورگر نگهداری می‌شوند (localStorage). برای استفاده واقعی باید بک‌اند و دیتابیس امن پیاده‌سازی شود.</p>
+        <p class="small">ویژگی‌ها: صفحه اصلی، ورود/ثبت‌نام، سبد خرید، پنل ادمین (user: admin / pass: admin) و مدیریت آفلاین اکانت‌ها.</p>
+      </section>
+
+      <!-- Cart -->
+      <section id="cart" class="page" style="display:none">
+        <h2>سبد خرید</h2>
+        <div id="cart-panel" class="panel">
+          <div class="cart-list" id="cart-list"></div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <div class="small">مجموع: <span id="cart-total">0</span> تومان</div>
+            <div>
+              <button class="ghost" id="btn-clear-cart">خالی کردن</button>
+              <button class="btn" id="btn-checkout">تکمیل خرید (دمو)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin -->
+      <section id="admin" class="page" style="display:none">
+        <h2>پنل ادمین</h2>
+        <div id="admin-area" class="admin-grid">
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <input id="admin-user" placeholder="نام کاربری" />
+              <input id="admin-pass" placeholder="رمز عبور" type="password" />
+              <button class="btn" id="btn-admin-login">ورود</button>
+            </div>
+            <div id="admin-controls" style="display:none">
+              <h3>افزودن / ویرایش اکانت</h3>
+              <input id="acc-title" placeholder="عنوان (مثال: اکانت TF2 با آیتم)" />
+              <input id="acc-game" placeholder="نام بازی (مثال: Team Fortress 2)" />
+              <input id="acc-price" placeholder="قیمت (تومان)" />
+              <input id="acc-image" placeholder="آدرس تصویر (اختیاری)" />
+              <textarea id="acc-desc" placeholder="توضیحات"></textarea>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn" id="btn-add-acc">افزودن به لیست</button>
+                <button class="ghost" id="btn-seed">بازنشانی دموی آفلاین</button>
+              </div>
+              <h3 style="margin-top:16px">لیست اکانت‌ها</h3>
+              <div id="admin-list"></div>
+            </div>
+          </div>
+          <div>
+            <h3>راهنما</h3>
+            <p class="small">برای دسترسی به کنترل کامل، با نام کاربری و رمز admin وارد شوید (user: <b>admin</b> / pass: <b>admin</b>).</p>
+            <p class="small">یادآوری: این یک اپ استاتیک است؛ عملیات پرداخت واقعی ندارد. برای پیاده‌سازی واقعی باید بک‌اند امن و پرداخت‌ساز افزوده شود.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    نسخهٔ دمو — داده‌ها در مرورگر ذخیره می‌شوند. برای دریافت فایل‌ها: صفحهٔ کد را ذخیره کنید به عنوان index.html و باز کنید.
+  </footer>
+
+  <!-- modals -->
+  <div class="modal" id="modal">
+    <div class="panel" id="modal-body"></div>
+  </div>
+
+<script>
+// Demo single-file storefront (client-side only)
+const sampleAccounts = [
+  {id:1, title:"اکانت CS:GO — کامل با اسکین‌ها", game:"Counter-Strike: Global Offensive", price:450000, image:'', desc:'اکانت دارای چند اسکین ارزشمند و سطح بالا', stock:1},
+  {id:2, title:"اکانت Dota 2 — MMR: 5k", game:"Dota 2", price:320000, image:'', desc:'اکانت با آیتم‌های متنوع و دکتر'},
+  {id:3, title:"اکانت TF2 — با آیتم‌های ویژه", game:"Team Fortress 2", price:90000, image:'', desc:'اکانت قدیمی TF2 با آیتم‌های کمیاب'},
+  {id:4, title:"اکانت Cyberpunk 2077", game:"Cyberpunk 2077", price:180000, image:'', desc:'اکانتی با پیشرفت کامل و DLCها'},
+  {id:5, title:"اکانت Valheim","game":"Valheim", price:70000, image:'', desc:'اکانت با دنیاهای ذخیره‌شده و آیتم‌ها', stock:2},
+  {id:6, title:"اکانت GTA V", game:"GTA V", price:220000, image:'', desc:'اکانت با پول و ماشین‌ها'},
+  {id:7, title:"اکانت Among Us (Bundle)", game:"Among Us", price:15000, image:'', desc:'اکانت bundle با چند cosmetics'},
+  {id:8, title:"اکانت Rust", game:"Rust", price:130000, image:'', desc:'اکانت بقا با تجهیزات'},
+  {id:9, title:"اکانت Terraria", game:"Terraria", price:40000, image:'', desc:'اکانت با پیشرفت بالا'},
+  {id:10, title:"اکانت The Witcher 3", game:"The Witcher 3", price:90000, image:'', desc:'اکانت با DLCها و سیورهای ذخیره'},
+];
+
+// Utilities
+function $(s){return document.querySelector(s)}
+function $all(s){return Array.from(document.querySelectorAll(s))}
+
+// Persistence keys
+const KEY_ACCOUNTS = 'demo_accounts_v1';
+const KEY_USERS = 'demo_users_v1';
+const KEY_CART = 'demo_cart_v1';
+const KEY_CURRENT_USER = 'demo_current_user_v1';
+
+function seedDemo(){
+  // ensure each account has image (generated gradient SVG)
+  const accounts = sampleAccounts.map(a=>({
+    ...a,
+    image: a.image || generatePlaceholder(a.title,a.game),
+    created: Date.now() - Math.floor(Math.random()*1000000000)
+  }));
+  localStorage.setItem(KEY_ACCOUNTS, JSON.stringify(accounts));
+  localStorage.setItem(KEY_USERS, JSON.stringify([]));
+  localStorage.setItem(KEY_CART, JSON.stringify([]));
+  localStorage.removeItem(KEY_CURRENT_USER);
+  renderApp();
+}
+
+function generatePlaceholder(title,sub){
+  const bg1 = ['06b6d4','7c3aed','f97316','ef4444','10b981'][Math.floor(Math.random()*5)];
+  const bg2 = ['0369a1','5b21b6','ea580c','dc2626','059669'][Math.floor(Math.random()*5)];
+  const svg = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='320'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='#${bg1}'/><stop offset='1' stop-color='#${bg2}'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)' rx='14' ry='14'/><text x='50%' y='45%' font-size='28' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Vazirmatn,Arial'>${escapeHtml(title)}</text><text x='50%' y='65%' font-size='16' dominant-baseline='middle' text-anchor='middle' fill='rgba(255,255,255,0.85)'>${escapeHtml(sub)}</text></svg>`);
+  return 'data:image/svg+xml;utf8,' + svg;
+}
+function escapeHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// Data access
+function getAccounts(){const raw=localStorage.getItem(KEY_ACCOUNTS);return raw?JSON.parse(raw):[]}
+function saveAccounts(list){localStorage.setItem(KEY_ACCOUNTS, JSON.stringify(list))}
+function getUsers(){const raw=localStorage.getItem(KEY_USERS);return raw?JSON.parse(raw):[]}
+function saveUsers(list){localStorage.setItem(KEY_USERS, JSON.stringify(list))}
+function getCart(){const raw=localStorage.getItem(KEY_CART);return raw?JSON.parse(raw):[]}
+function saveCart(c){localStorage.setItem(KEY_CART, JSON.stringify(c)); updateCartCount();}
+function setCurrentUser(u){localStorage.setItem(KEY_CURRENT_USER, JSON.stringify(u)); renderUserArea();}
+function getCurrentUser(){const raw=localStorage.getItem(KEY_CURRENT_USER);return raw?JSON.parse(raw):null}
+
+// UI rendering
+function renderApp(){renderAccounts();renderGames();populateFilter();renderAdminList();renderCart();renderUserArea();}
+
+function renderAccounts(){
+  const grid = $('#accounts-grid'); grid.innerHTML='';
+  let accounts = getAccounts();
+  const filterGame = $('#filter-game').value;
+  const q = $('#search').value.trim().toLowerCase();
+  const sort = $('#sort').value;
+  if(filterGame) accounts = accounts.filter(a=>a.game===filterGame);
+  if(q) accounts = accounts.filter(a=> (a.title||'').toLowerCase().includes(q) || (a.game||'').toLowerCase().includes(q) );
+  if(sort==='price-asc') accounts.sort((a,b)=>a.price-b.price);
+  if(sort==='price-desc') accounts.sort((a,b)=>b.price-a.price);
+  if(sort==='new') accounts.sort((a,b)=>b.created - a.created);
+
+  for(const a of accounts){
+    const el = document.createElement('div'); el.className='card';
+    el.innerHTML = `
+      <img src="${a.image}" alt="${escapeHtml(a.title)}" />
+      <h3>${escapeHtml(a.title)}</h3>
+      <div class="small">${escapeHtml(a.game)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <div>
+          <div class="price">${formatNumber(a.price)} تومان</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="ghost" data-id="${a.id}" onclick="showDetails(${a.id})">جزئیات</button>
+          <button class="btn" data-add="${a.id}" onclick="addToCart(${a.id})">افزودن</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(el);
+  }
+}
+
+function renderGames(){
+  const gamesDiv = $('#games-list'); gamesDiv.innerHTML='';
+  const games = [...new Set(getAccounts().map(a=>a.game))];
+  for(const g of games){
+    const card = document.createElement('div'); card.className='card';
+    card.innerHTML = `<h3>${escapeHtml(g)}</h3><p class='small'>${getAccounts().filter(a=>a.game===g).length} اکانت</p><div style='margin-top:8px'><button class='ghost' onclick="filterByGame('${escapeJs(g)}')">مشاهده</button></div>`;
+    gamesDiv.appendChild(card);
+  }
+}
+
+function populateFilter(){
+  const sel = $('#filter-game'); const games=[''];
+  getAccounts().forEach(a=>{if(!games.includes(a.game)) games.push(a.game)});
+  sel.innerHTML = '';
+  sel.appendChild(new Option('همه بازی‌ها',''));
+  for(const g of games.filter(Boolean)) sel.appendChild(new Option(g,g));
+}
+
+function updateCartCount(){const c=getCart(); $('#cart-count').textContent = c.reduce((s,i)=>s+i.qty,0)}
+
+function renderCart(){const list = $('#cart-list'); list.innerHTML=''; const cart=getCart(); let total=0;
+  for(const it of cart){
+    const acc = getAccounts().find(a=>a.id===it.id);
+    if(!acc) continue; total += acc.price * it.qty;
+    const el = document.createElement('div'); el.className='cart-item';
+    el.innerHTML = `<img src='${acc.image}' alt=''><div style='flex:1'><div><b>${escapeHtml(acc.title)}</b></div><div class='small'>${escapeHtml(acc.game)}</div></div><div style='text-align:right'>${formatNumber(acc.price)} تومان<div class='small'>تعداد: <input type='number' min='1' value='${it.qty}' style='width:64px' onchange='changeQty(${it.id},this.value)' /></div><div style='margin-top:6px'><button class='ghost' onclick='removeFromCart(${it.id})'>حذف</button></div></div>`;
+    list.appendChild(el);
+  }
+  $('#cart-total').textContent = formatNumber(total);
+  updateCartCount();
+}
+
+// Actions
+function addToCart(id){
+  const cart = getCart(); const found = cart.find(c=>c.id===id);
+  if(found){found.qty += 1;} else cart.push({id,qty:1});
+  saveCart(cart);
+  renderCart();
+  alert('محصول به سبد اضافه شد (دمو)');
+}
+function changeQty(id,q){
+  const cart = getCart(); const found = cart.find(c=>c.id===id); if(!found)return; found.qty = Math.max(1,parseInt(q)||1); saveCart(cart); renderCart();
+}
+function removeFromCart(id){let cart = getCart(); cart = cart.filter(c=>c.id!==id); saveCart(cart); renderCart();}
+function clearCart(){localStorage.setItem(KEY_CART,JSON.stringify([])); renderCart();}
+function checkout(){alert('این یک حالت دمو است — خرید واقعی اجرا نمی‌شود.'); clearCart();}
+
+function showDetails(id){
+  const a = getAccounts().find(x=>x.id===id); if(!a) return;
+  const modal = $('#modal'); const b = $('#modal-body');
+  b.innerHTML = `
+    <div style='display:flex;gap:12px;align-items:flex-start'>
+      <img src='${a.image}' style='width:320px;height:180px;object-fit:cover;border-radius:8px'/>
+      <div style='flex:1'>
+        <h3>${escapeHtml(a.title)}</h3>
+        <div class='small'>${escapeHtml(a.game)}</div>
+        <p class='small' style='margin-top:8px'>${escapeHtml(a.desc||'بدون توضیحات')}</p>
+        <div style='margin-top:10px;display:flex;gap:8px;align-items:center'>
+          <div class='price'>${formatNumber(a.price)} تومان</div>
+          <button class='btn' onclick='addToCart(${a.id});closeModal()'>خرید</button>
+          <button class='ghost' onclick='closeModal()'>بستن</button>
+        </div>
+      </div>
+    </div>
+  `;
+  modal.classList.add('show');
+}
+function closeModal(){const modal = $('#modal'); modal.classList.remove('show'); $('#modal-body').innerHTML='';}
+
+// Login / Signup (client-only)
+function renderUserArea(){const ua = $('#user-area'); const u = getCurrentUser(); ua.innerHTML='';
+  if(!u){
+    ua.innerHTML = `<button class='ghost' id='btn-login-2' onclick='openAuth()'>ورود / ثبت‌نام</button>`;
+    $all('#btn-login-2').forEach(b=>b.addEventListener('click',openAuth));
+  } else {
+    ua.innerHTML = `<div style='display:flex;align-items:center;gap:8px'><div class='small'>سلام، ${escapeHtml(u.name)}</div><button class='ghost' onclick='logout()'>خروج</button></div>`;
+  }
+}
+
+function openAuth(){
+  const b = $('#modal-body'); b.innerHTML = `
+    <h3>ورود یا ثبت‌نام</h3>
+    <div style='display:flex;gap:8px;margin-top:8px'>
+      <input id='auth-name' placeholder='نام شما' />
+      <input id='auth-email' placeholder='ایمیل' />
+    </div>
+    <div style='display:flex;gap:8px;margin-top:8px'>
+      <input id='auth-pass' placeholder='رمز' type='password' />
+      <input id='auth-pass2' placeholder='تکرار رمز (ثبت‌نام)' type='password' />
+    </div>
+    <div style='display:flex;gap:8px;margin-top:12px'>
+      <button class='btn' onclick='doSignup()'>ثبت‌نام</button>
+      <button class='ghost' onclick='doLogin()'>ورود</button>
+      <button class='ghost' onclick='closeModal()'>بستن</button>
+    </div>
+  `; $('#modal').classList.add('show');
+}
+function doSignup(){
+  const name = $('#auth-name').value.trim(); const email = $('#auth-email').value.trim(); const pass = $('#auth-pass').value; const pass2 = $('#auth-pass2').value;
+  if(!name || !email || !pass) return alert('همه فیلدها را پر کنید');
+  if(pass !== pass2) return alert('رمزها مشابه نیستند');
+  const users = getUsers(); if(users.find(u=>u.email===email)) return alert('این ایمیل قبلا ثبت شده');
+  const u = {id:Date.now(), name, email, pass}; users.push(u); saveUsers(users); setCurrentUser({id:u.id,name:u.name,email:u.email}); closeModal(); alert('ثبت‌نام موفق');
+}
+function doLogin(){
+  const email = $('#auth-email').value.trim(); const pass = $('#auth-pass').value;
+  const users = getUsers(); const u = users.find(x=>x.email===email && x.pass===pass);
+  if(u){ setCurrentUser({id:u.id,name:u.name,email:u.email}); closeModal(); alert('ورود موفق'); }
+  else alert('نام کاربری یا رمز نادرست');
+}
+function logout(){localStorage.removeItem(KEY_CURRENT_USER); renderUserArea();}
+
+// Admin
+function attemptAdminLogin(){
+  const user = $('#admin-user').value.trim(); const pass = $('#admin-pass').value;
+  if(user==='admin' && pass==='admin'){
+    $('#admin-controls').style.display='block';
+    alert('ورود ادمین موفق');
+  } else alert('نام کاربری یا رمز ادمین اشتباه است');
+}
+
+function renderAdminList(){
+  const list = $('#admin-list'); list.innerHTML=''; const accounts = getAccounts();
+  for(const a of accounts){
+    const el = document.createElement('div'); el.style.padding='8px'; el.style.border='1px solid rgba(255,255,255,0.03)'; el.style.borderRadius='8px'; el.style.marginBottom='8px';
+    el.innerHTML = `<div style='display:flex;justify-content:space-between;align-items:center'><div><b>${escapeHtml(a.title)}</b><div class='small'>${escapeHtml(a.game)} — ${formatNumber(a.price)} تومان</div></div><div style='display:flex;gap:6px'><button class='ghost' onclick='editAcc(${a.id})'>ویرایش</button><button class='ghost' onclick='deleteAcc(${a.id})'>حذف</button></div></div>`;
+    list.appendChild(el);
+  }
+}
+
+function editAcc(id){
+  const a = getAccounts().find(x=>x.id===id); if(!a) return; $('#acc-title').value = a.title; $('#acc-game').value = a.game; $('#acc-price').value = a.price; $('#acc-image').value = a.image; $('#acc-desc').value = a.desc; $('#btn-add-acc').textContent='ذخیره تغییرات'; $('#btn-add-acc').dataset.editId = id;
+}
+function deleteAcc(id){if(!confirm('آیا مطمئن هستید؟')) return; let accounts=getAccounts(); accounts=accounts.filter(a=>a.id!==id); saveAccounts(accounts); renderAdminList(); renderAccounts(); renderGames(); populateFilter();}
+
+function addOrSaveAcc(){
+  const title = $('#acc-title').value.trim(); const game = $('#acc-game').value.trim(); const price = parseInt($('#acc-price').value) || 0; const image = $('#acc-image').value.trim(); const desc = $('#acc-desc').value.trim();
+  if(!title || !game) return alert('عنوان و بازی لازم است');
+  let accounts = getAccounts();
+  const editId = $('#btn-add-acc').dataset.editId;
+  if(editId){
+    accounts = accounts.map(a=> a.id==editId? ({...a,title,game,price,image:image||generatePlaceholder(title,game),desc}):a );
+    delete $('#btn-add-acc').dataset.editId;
+    $('#btn-add-acc').textContent='افزودن به لیست';
+  } else {
+    const id = Date.now(); accounts.push({id,title,game,price,image:image||generatePlaceholder(title,game),desc,created:Date.now()});
+  }
+  saveAccounts(accounts); renderAdminList(); renderAccounts(); renderGames(); populateFilter();
+  $('#acc-title').value='';$('#acc-game').value='';$('#acc-price').value='';$('#acc-image').value='';$('#acc-desc').value='';
+}
+
+// Helpers
+function formatNumber(n){return (n||0).toLocaleString('fa-IR')}
+function escapeJs(s){return s.replace(/'/g, "\\'")}
+
+// Routing simple
+$all('nav a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault(); const link=a.dataset.link; switchPage(link);}));
+function switchPage(p){ $all('nav a').forEach(a=>a.classList.toggle('active', a.dataset.link===p)); $all('.page').forEach(el=>el.style.display = (el.id===p? 'block' : 'none'));
+  if(p==='home'){renderAccounts();}
+  if(p==='games'){renderGames();}
+  if(p==='cart'){renderCart();}
+}
+
+// Bindings
+$('#search').addEventListener('input', ()=>{renderAccounts()});
+$('#filter-game').addEventListener('change', ()=>{renderAccounts()});
+$('#sort').addEventListener('change', ()=>{renderAccounts()});
+$('#btn-refresh').addEventListener('click', ()=>renderAccounts());
+$('#btn-new-account').addEventListener('click', ()=>{ if(confirm('بازنشانی داده‌های دموی آفلاین انجام شود؟')) seedDemo(); });
+$('#modal').addEventListener('click',(e)=>{ if(e.target.id==='modal') closeModal(); });
+$('#btn-clear-cart').addEventListener('click', ()=>{ if(confirm('سبد خرید خالی شود؟')) clearCart(); });
+$('#btn-checkout').addEventListener('click', ()=>{ checkout(); });
+$('#btn-admin-login').addEventListener('click', ()=>attemptAdminLogin());
+$('#btn-add-acc').addEventListener('click', ()=>addOrSaveAcc());
+$('#btn-seed').addEventListener('click', ()=>{ if(confirm('بازنشانی داده‌های دموی آفلاین انجام شود؟')) seedDemo(); });
+$('#btn-login').addEventListener('click', ()=>openAuth());
+
+// init
+(function init(){ if(!localStorage.getItem(KEY_ACCOUNTS)) seedDemo(); renderApp(); updateCartCount();})();
+</script>
+</body>
+</html>

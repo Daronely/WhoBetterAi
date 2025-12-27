@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه اکانت استیم | SteamZone</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- فونت فارسی وزیرمتن -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- نوبار -->
+    <nav class="navbar">
+        <div class="logo">Steam<span>Zone</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">خانه</a></li>
+            <li><a href="#accounts">اکانت‌ها</a></li>
+            <li><a href="#games">درباره بازی‌ها</a></li>
+            <li><a href="#about">درباره ما</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="cart-btn" class="btn-icon"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></button>
+            <button id="login-btn" class="btn-primary">ورود / ثبت نام</button>
+            <button id="admin-btn" class="btn-admin" style="display:none;"><i class="fas fa-user-shield"></i> پنل ادمین</button>
+            <button id="logout-btn" class="btn-danger" style="display:none;">خروج</button>
+        </div>
+    </nav>
+
+    <!-- هدر اصلی (Hero Section) -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>بهترین اکانت‌های استیم</h1>
+            <p>خرید اکانت‌های تضمینی با گارانتی بازگشت وجه و تحویل آنی.</p>
+            <a href="#accounts" class="btn-hero">مشاهده اکانت‌ها</a>
+        </div>
+    </header>
+
+    <!-- بخش اکانت‌ها -->
+    <section id="accounts" class="section">
+        <h2 class="section-title">اکانت‌های موجود</h2>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">همه</button>
+            <button class="filter-btn" data-filter="AAA">بازی‌های AAA</button>
+            <button class="filter-btn" data-filter="FPS">شوتر</button>
+            <button class="filter-btn" data-filter="OpenWorld">جهان باز</button>
+        </div>
+        <div class="accounts-grid" id="accounts-container">
+            <!-- اکانت‌ها توسط جاوااسکریپت اینجا لود می‌شوند -->
+        </div>
+    </section>
+
+    <!-- بخش درباره بازی‌ها -->
+    <section id="games" class="section bg-darker">
+        <h2 class="section-title">دنیای بازی‌ها</h2>
+        <div class="games-info">
+            <div class="game-card">
+                <i class="fas fa-gamepad"></i>
+                <h3>تنوع بازی</h3>
+                <p>هزاران بازی مختلف از سبک اکشن تا استراتژی</p>
+            </div>
+            <div class="game-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>امنیت تضمینی</h3>
+                <p>اکانت‌های ویرایش شده با قابلیت تغییر تمام اطلاعات</p>
+            </div>
+            <div class="game-card">
+                <i class="fas fa-bolt"></i>
+                <h3>تحویل آنی</h3>
+                <p>پس از پرداخت، اکانت فوراً به ایمیل شما ارسال می‌شود</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش درباره ما -->
+    <section id="about" class="section">
+        <h2 class="section-title">درباره ما</h2>
+        <div class="about-content">
+            <p>ما در SteamZone تمرکز خود را بر روی ارائه باکیفیت‌ترین اکانت‌های استیم قرار داده‌ایم. تیم ما متشکل از گیمرهای حرفه‌ای است که امنیت اکانت شما را اولویت اول خود می‌دانند.</p>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <p>تمامی حقوق محفوظ است &copy; ۲

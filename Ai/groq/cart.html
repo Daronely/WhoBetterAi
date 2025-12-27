@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>سبد خرید</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h2>سبد خرید شما</h2>
+  <ul id="cartList"></ul>
+  <p>جمع کل: <span id="total">0</span> تومان</p>
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const list = document.getElementById('cartList');
+    let total = 0;
+    cart.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = `${item.name} - ${item.price} تومان`;
+      list.appendChild(li);
+      total += item.price;
+    });
+    document.getElementById('total').textContent = total.toLocaleString();
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه اکانت استیم | Steam Accounts</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- نوار ناوبری -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fab fa-steam"></i>
+                <span>استیم مارکت</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> خانه</a>
+                <a href="games.html" class="nav-link"><i class="fas fa-gamepad"></i> بازی‌ها</a>
+                <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> درباره ما</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="user-section">
+                    <a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> ورود</a>
+                    <a href="login.html?action=signup" class="btn-signup"><i class="fas fa-user-plus"></i> ثبت‌نام</a>
+                </div>
+                <a href="admin.html" class="admin-link"><i class="fas fa-user-shield"></i> ادمین</a>
+            </div>
+            
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- بخش هیرو -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>بزرگ‌ترین بازار اکانت‌های استیم</h1>
+            <p>اکانت‌های اورجینال و تضمین‌شده با بهترین قیمت‌ها در ایران</p>
+            <a href="#accounts" class="btn-primary">مشاهده اکانت‌ها</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <!-- بخش معرفی سایت -->
+    <section class="intro-section">
+        <div class="container">
+            <h2 class="section-title">چرا استیم مارکت؟</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>اکانت‌های تضمینی</h3>
+                    <p>همه اکانت‌ها با ضمانت کامل و پشتیبانی ۲۴ ساعته ارائه می‌شوند</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>تحویل فوری</h3>
+                    <p>بلافاصله پس از پرداخت، اطلاعات اکانت برای شما ارسال می‌شود</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-tags"></i>
+                    <h3>قیمت مناسب</h3>
+                    <p>ارزان‌ترین قیمت‌ها نسبت به بازار با کیفیت عالی</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>پشتیبانی قوی</h3>
+                    <p>تیم پشتیبانی ما ۲۴/۷ پاسخگوی سوالات و مشکلات شماست</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش نمایش اکانت‌ها -->
+    <section id="accounts" class="accounts-section">
+        <div class="container">
+            <h2 class="section-title">اکانت‌های موجود</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">همه</button>
+                <button class="filter-btn" data-filter="popular">محبوب</button>
+                <button class="filter-btn" data-filter="new">جدید</button>
+                <button class="filter-btn" data-filter="cheap">ارزان</button>
+            </div>
+            
+            <div class="accounts-grid" id="accountsContainer">
+                <!-- اکانت‌ها با JS پر می‌شوند -->
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>استیم مارکت</h3>
+                    <p>مرجع تخصصی فروش اکانت‌های استیم با بیش از ۵ سال سابقه فعالیت و هزاران مشتری راضی</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>لینک‌های مفید</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="games.html">بازی‌ها</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="login.html">ورود / ثبت‌نام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تماس با ما</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> ۰۹۱۲XXX۱۲۳۴</li>
+                        <li><i class="fas fa-envelope"></i> info@steammarket.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> تهران، خیابان آزادی</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>کلیه حقوق این سایت متعلق به استیم مارکت می‌باشد. © ۱۴۰۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

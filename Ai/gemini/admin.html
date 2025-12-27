@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | GamerVault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // چک کردن امنیت به صورت ساده
+        if (localStorage.getItem('userRole') !== 'admin') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white font-[Tahoma]">
+    
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gray-800 border-l border-gray-700 hidden md:flex flex-col">
+            <div class="p-6 text-center border-b border-gray-700">
+                <i class="fa-brands fa-steam text-3xl text-purple-500 mb-2"></i>
+                <h2 class="text-xl font-bold">پنل مدیریت</h2>
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#" class="flex items-center gap-3 p-3 rounded bg-purple-600 text-white"><i class="fa-solid fa-gauge"></i> داشبورد</a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded hover:bg-gray-700 text-gray-300 transition"><i class="fa-solid fa-gamepad"></i> محصولات</a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded hover:bg-gray-700 text-gray-300 transition"><i class="fa-solid fa-users"></i> کاربران</a>
+                <a href="index.html" class="flex items-center gap-3 p-3 rounded hover:bg-gray-700 text-gray-300 transition"><i class="fa-solid fa-eye"></i> مشاهده سایت</a>
+            </nav>
+            <div class="p-4 border-t border-gray-700">
+                <button onclick="logout()" class="w-full flex items-center gap-3 p-3 text-red-400 hover:bg-red-900/30 rounded transition">
+                    <i class="fa-solid fa-right-from-bracket"></i> خروج
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto bg-gray-900 p-8">
+            <h1 class="text-3xl font-bold mb-8">داشبورد فروشگاه</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-b-4 border-purple-500">
+                    <div class="text-gray-400 mb-2">درآمد کل</div>
+                    <div class="text-3xl font-bold">125,000,000 <span class="text-sm text-gray-500">تومان</span></div>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-b-4 border-blue-500">
+                    <div class="text-gray-400 mb-2">تعداد محصولات</div>
+                    <div class="text-3xl font-bold" id="total-products">0</div>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-b-4 border-green-500">
+                    <div class="text-gray-400 mb-2">سفارشات جدید</div>
+                    <div class="text-3xl font-bold">12</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+                    <h3 class="text-xl font-bold">لیست بازی‌ها</h3>
+                    <button class="bg-green-600 px-4 py-2 rounded text-sm hover:bg-green-700">افزودن بازی جدید</button>
+                </div>
+                <table class="w-full text-right">
+                    <thead class="bg-gray-700 text-gray-300 text-sm">
+                        <tr>
+                            <th class="p-4">تصویر</th>
+                            <th class="p-4">نام بازی</th>
+                            <th class="p-4">قیمت</th>
+                            <th class="p-4">وضعیت</th>
+                            <th class="p-4">عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body" class="divide-y divide-gray-700">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // رندر کردن جدول ادمین
+        const tbody = document.getElementById('admin-table-body');
+        document.getElementById('total-products').innerText = gamesDB.length;
+
+        gamesDB.forEach(game => {
+            const tr = document.createElement('tr');
+            tr.className = "hover:bg-gray-750 transition";
+            tr.innerHTML = `
+                <td class="p-4"><img src="${game.img}" class="w-12 h-12 rounded object-cover"></td>
+                <td class="p-4 font-bold">${game.title}</td>
+                <td class="p-4 text-green-400">${game.price.toLocaleString()} تومان</td>
+                <td class="p-4"><span class="bg-green-900 text-green-300 px-2 py-1 rounded text-xs">موجود</span></td>
+                <td class="p-4">
+                    <button class="text-blue-400 hover:text-white mx-2"><i class="fa-solid fa-edit"></i></button>
+                    <button class="text-red-400 hover:text-white"><i class="fa-solid fa-trash"></i></button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    </script>
+</body>
+</html>

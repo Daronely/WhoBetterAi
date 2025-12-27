@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>استیم شاپ - فروش اکانت استیم</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>استیم شاپ</h1>
+    <nav>
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="about.html">درباره ما</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="login.html">ورود</a>
+      <a href="signup.html">ثبت‌نام</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>اکانت‌های استیم موجود</h2>
+    <div class="accounts">
+      <div class="card">
+        <h3>اکانت GTA V + Red Dead 2</h3>
+        <p>قیمت: ۲,۵۰۰,۰۰۰ تومان</p>
+        <button onclick="addToCart('GTA+RDR2', 2500000)">افزودن به سبد</button>
+      </div>
+      <div class="card">
+        <h3>اکانت CS:GO Prime</h3>
+        <p>قیمت: ۸۵۰,۰۰۰ تومان</p>
+        <button onclick="addToCart('CSGO Prime', 850000)">افزودن به سبد</button>
+      </div>
+      <div class="card">
+        <h3>اکانت Dota 2 + DLC</h3>
+        <p>قیمت: ۶۵۰,۰۰۰ تومان</p>
+        <button onclick="addToCart('Dota2 DLC', 650000)">افزودن به سبد</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

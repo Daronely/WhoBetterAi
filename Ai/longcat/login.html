@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ورود / ثبت‌نام | SteamShop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #111;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-container {
+      background: #1e1e2f;
+      padding: 2rem 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 420px;
+    }
+    .tabs {
+      display: flex;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #333;
+    }
+    .tab {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      color: #aaa;
+      transition: 0.3s;
+    }
+    .tab.active {
+      color: #00bfff;
+      border-bottom: 2px solid #00bfff;
+      margin-bottom: -2px;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    label { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #111;
+      color: white;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid #00bfff; }
+    button {
+      width: 100%;
+      padding: 0.9rem;
+      background: #00bfff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #009acd; }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { color: #00bfff; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('login')">ورود</div>
+      <div class="tab" onclick="switchTab('register')">ثبت‌نام</div>
+    </div>
+
+    <div id="login-form">
+      <div class="form-group">
+        <label>نام کاربری</label>
+        <input type="text" id="login-username" placeholder="نام کاربری خود را وارد کنید" />
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" id="login-password" placeholder="رمز عبور خود را وارد کنید" />
+      </div>
+      <button onclick="login()">ورود</button>
+    </div>
+
+    <div id="register-form" style="display: none;">
+      <div class="form-group">
+        <label>نام کاربری</label>
+        <input type="text" id="reg-username" placeholder="نام کاربری جدید" />
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" id="reg-password" placeholder="رمز عبور قوی" />
+      </div>
+      <div class="form-group">
+        <label>تکرار رمز عبور</label>
+        <input type="password" id="reg-password2" placeholder="تکرار رمز عبور" />
+      </div>
+      <button onclick="register()">ثبت‌نام</button>
+    </div>
+
+    <a href="index.html" class="back-link">← بازگشت به صفحه اصلی</a>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      if (tab === 'login') {
+        document.querySelector('.tabs .tab:nth-child(1)').classList.add('active');
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('register-form').style.display = 'none';
+      } else {
+        document.querySelector('.tabs .tab:nth-child(2)').classList.add('active');
+        document.getElementById('register-form').style.display = 'block';
+        document.getElementById('login-form').style.display = 'none';
+      }
+    }
+
+    function register() {
+      const u = document.getElementById('reg-username').value;
+      const p = document.getElementById('reg-password').value;
+      const p2 = document.getElementById('reg-password2').value;
+      if (!u || !p || !p2) return alert("همه فیلدها رو پر کن!");
+      if (p !== p2) return alert("رمزهای عبور مطابقت ندارند!");
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+      if (users.find(x => x.username === u)) return alert("این نام کاربری قبلاً ثبت شده!");
+      users.push({ username: u, password: p });
+      localStorage.setItem('users', JSON.stringify(users));
+      alert("ثبت‌نام موفقیت‌آمیز بود! حالا وارد شوید.");
+      switchTab('login');
+    }
+
+    function login() {
+      const u = document.getElementById('login-username').value;
+      const p = document.getElementById('login-password').value;
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(x => x.username === u && x.password === p);
+      if (user) {
+        localStorage.setItem('loggedIn', JSON.stringify(user));
+        alert("ورود موفق! به صفحه اصلی منتقل می‌شوید.");
+        window.location.href = "index.html";
+      } else {
+        alert("نام کاربری یا رمز عبور اشتباه است!");
+      }
+    }
+  </script>
+</body>
+</html>

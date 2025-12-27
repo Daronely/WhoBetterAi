@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود - GameAccount</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <h1>GameAccount</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">خانه</a></li>
+                    <li><a href="accounts.html">اکانت‌ها</a></li>
+                    <li><a href="games.html">بازی‌ها</a></li>
+                    <li><a href="about.html">درباره ما</a></li>
+                    <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> سبد خرید</a></li>
+                    <li><a href="login.html" class="active"><i class="fas fa-user"></i> ورود</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="login-section">
+        <div class="container">
+            <div class="login-form">
+                <h2>ورود به حساب کاربری</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">نام کاربری</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">رمز عبور</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">ورود</button>
+                </form>
+                <div class="login-links">
+                    <a href="register.html">حساب کاربری ندارید؟ ثبت نام کنید</a>
+                    <a href="#">رمز عبور را فراموش کرده‌اید؟</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>GameAccount</h3>
+                    <p>بهترین اکانت‌های بازی‌های استیم را با قیمت مناسب از ما بخرید</p>
+                </div>
+                <div class="footer-col">
+                    <h3>لینک‌های مفید</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="accounts.html">اکانت‌ها</a></li>
+                        <li><a href="games.html">بازی‌ها</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>تماس با ما</h3>
+                    <p><i class="fas fa-envelope"></i> support@gameaccount.ir</p>
+                    <p><i class="fas fa-phone"></i> 021-12345678</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>تمام حقوق محفوظ است © 2023 GameAccount</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

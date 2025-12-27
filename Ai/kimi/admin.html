@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل ادمین - GameVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎮 GameVault</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">خروج از پنل ادمین</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="admin-login" id="admin-login">
+            <h2>ورود به پنل ادمین</h2>
+            <form id="admin-auth-form">
+                <div class="form-group">
+                    <label>نام کاربری</label>
+                    <input type="text" id="admin-username" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <input type="password" id="admin-password" value="admin" required>
+                </div>
+                <button type="submit" class="btn-primary">ورود</button>
+            </form>
+        </div>
+
+        <div id="admin-panel" style="display: none;">
+            <h2>پنل مدیریت</h2>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>تعداد اکانت‌ها</h3>
+                    <p id="total-accounts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>کاربران آنلاین</h3>
+                    <p id="online-users">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>سفارشات جدید</h3>
+                    <p id="new-orders">0</p>
+                </div>
+            </div>
+
+            <h3>افزودن اکانت جدید</h3>
+            <form id="add-account-form">
+                <div class="form-group">
+                    <label>نام بازی</label>
+                    <input type="text" id="game-name" required>
+                </div>
+                <div class="form-group">
+                    <label>قیمت (تومان)</label>
+                    <input type="number" id="game-price" required>
+                </div>
+                <div class="form-group">
+                    <label>تصویر URL</label>
+                    <input type="text" id="game-image" required>
+                </div>
+                <div class="form-group">
+                    <label>توضیحات</label>
+                    <textarea id="game-description" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-success">افزودن اکانت</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 GameVault. تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script src="accounts.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

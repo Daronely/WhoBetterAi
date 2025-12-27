@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>فروشگاه اکانت استیم | SteamKey</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="https://store.steampowered.com/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- هدر و منو -->
+    <header class="main-header">
+        <div class="logo">
+            <span class="logo-icon">🎮</span>
+            <span class="logo-text">SteamKey Market</span>
+        </div>
+        <nav class="main-nav">
+            <a href="#home">خانه</a>
+            <a href="#games">اکانت‌ها</a>
+            <a href="#about">درباره ما</a>
+            <a href="#why-us">چرا ما؟</a>
+            <a href="#contact">تماس</a>
+        </nav>
+        <div class="header-actions">
+            <button id="btn-login" class="btn ghost">ورود / ثبت‌نام</button>
+            <button id="btn-cart" class="btn cart-btn">
+                سبد خرید
+                <span id="cart-count" class="badge">0</span>
+            </button>
+            <button id="btn-admin-panel" class="btn ghost small">پنل ادمین</button>
+        </div>
+    </header>
+
+    <!-- سکشن هوم -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>فروشگاه تخصصی اکانت استیم</h1>
+            <p>
+                خرید اکانت بازی‌های استیم با تحویل آنی، قیمت منصفانه و پشتیبانی واقعی.
+                از اکانت‌های ارزان تا لول بالا، همه‌چیز همین‌جاست.
+            </p>
+            <div class="hero-actions">
+                <a href="#games" class="btn primary">مشاهده اکانت‌ها</a>
+                <a href="#about" class="btn ghost">درباره ما بیشتر بدانید</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <span class="stat-number">+250</span>
+                    <span class="stat-label">اکانت فروخته شده</span>
+                </div>
+                <div>
+                    <span class="stat-number">+120</span>
+                    <span class="stat-label">مشتری فعال</span>
+                </div>
+                <div>
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">پشتیبانی</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="steam-card">
+                <span>STEAM ACCOUNTS</span>
+                <h2>اکانت‌های پرمیوم</h2>
+                <p>CS2, GTA V, Elden Ring و بیشتر...</p>
+            </div>
+            <div class="floating-tag">تحویل فوری</div>
+            <div class="floating-tag tag2">ضمانت بازگشت وجه</div>
+        </div>
+    </section>
+
+    <!-- لیست اکانت‌ها -->
+    <section id="games" class="section">
+        <div class="section-header">
+            <h2>لیست اکانت‌ها</h2>
+            <p>اکانت‌های آماده فروش استیم با توضیحات کامل و جزئیات هر بازی.</p>
+        </div>
+
+        <div class="filters">
+            <div class="search-box">
+                <input id="search-input" type="text" placeholder="جستجوی بازی، ژانر، رتبه...">
+            </div>
+            <div class="filter-tags">
+                <button class="filter-btn active" data-filter="all">همه</button>
+                <button class="filter-btn" data-filter="fps">شوتر (FPS)</button>
+                <button class="filter-btn" data-filter="rpg">نقش‌آفرینی (RPG)</button>
+                <button class="filter-btn" data-filter="sports">ورزشی</button>
+                <button class="filter-btn" data-filter="story">داستانی</button>
+            </div>
+        </div>
+
+        <div id="accounts-grid" class="cards-grid">
+            <!-- کارت‌ها با جاوااسکریپت ساخته می‌شوند -->
+        </div>
+    </section>
+
+    <!-- درباره بازی‌ها -->
+    <section id="why-us" class="section alt">
+        <div class="section-header">
+            <h2>چرا اکانت استیم؟</h2>
+            <p>کمی درباره دنیای استیم و نوع اکانت‌هایی که می‌فروشیم.</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>اکانت‌های لول بالا</h3>
+                <p>
+                    روی برخی اکانت‌ها، ساعت بازی زیاد و لول بالا است. این نوع اکانت‌ها برای
+                    کسانی مناسب است که می‌خواهند مستقیم وارد بازی‌های رتبه‌ای یا محتوای
+                    پیشرفته شوند.
+                </p>
+            </div>
+            <div class="info-card">
+                <h3>اکانت‌های اقتصادی</h3>
+                <p>
+                    اگر فقط می‌خواهی بازی را داشته باشی و قیمت برایت مهم است،
+                    اکانت‌های ارزان‌تر با کمترین امکانات اضافی هم داریم.
+                </p>
+            </div>
+            <div class="info-card">
+                <h3>بازی‌های استیم اورجینال</h3>
+                <p>
+                    تمام بازی‌ها روی اکانت‌ها، اورجینال و قانونی هستند. ما فقط اکانت‌هایی
+                    می‌فروشیم که روی لانچر رسمی Steam قابل استفاده‌اند.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- درباره ما -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2>درباره سایت SteamKey Market</h2>
+        </div>
+        <div class="about-layout">
+            <div class="about-text">
+                <p>
+                    SteamKey Market توسط تیمی از گیمرها ساخته شده که سال‌ها در بازار
+                    بازی‌های استیم فعال بوده‌اند. هدف ما این است که دسترسی به اکانت‌های
+                    مطمئن، با قیمت مناسب و بدون دردسر را برای همه ساده کنیم.
+                </p>
+                <p>
+                    ما قبل از قرار دادن هر اکانت در سایت، آن را بررسی می‌کنیم تا از سالم
+                    بودن، عدم وجود بن، و صحت اطلاعات اطمینان داشته باشیم.
+                </p>
+                <p>
+                    این سایت در حال حاضر به صورت آزمایشی و بدون درگاه واقعی پیاده‌سازی
+                    شده است و بیشتر جنبه نمایشی و تستی دارد.
+                </p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight">
+                    <span class="highlight-title">تحویل آنی</span>
+                    <span class="highlight-desc">نمایش اطلاعات اکانت بلافاصله بعد از تکمیل سفارش (در نسخه واقعی).</span>
+                </div>
+                <div class="highlight">
+                    <span class="highlight-title">پشتیبانی تلگرام و دیسکورد</span>
+                    <span class="highlight-desc">در نسخه نهایی، پل‌های ارتباطی مستقیم برای خریداران اضافه می‌شود.</span>
+                </div>
+                <div class="highlight">
+                    <span class="highlight-title">امنیت و اعتماد</span>
+                    <span class="highlight-desc">اکانت‌ها از فروشندگان تایید شده تهیه می‌شود.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تماس ساده -->
+    <section id="contact" class="section alt">
+        <div class="section-header">
+            <h2>تماس با ما</h2>
+            <p>برای همکاری، خرید عمده یا سوالات، فرم زیر را پر کن (نمایشی).</p>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('این فرم صرفا نمایشی است.');">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>نام</label>
+                    <input type="text" placeholder="نام شما">
+                </div>
+                <div class="form-group">
+                    <label>ایمیل</label>
+                    <input type="email" placeholder="example@email.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>متن پیام</label>
+                <textarea rows="4" placeholder="سوال یا درخواست خود را بنویسید"></textarea>
+            </div>
+            <button class="btn primary" type="submit">ارسال پیام</button>
+        </form>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="main-footer">
+        <div>© 2025 SteamKey Market - نسخه نمایشی</div>
+        <div class="footer-links">
+            <a href="#about">درباره ما</a>
+            <a href="#contact">ارتباط</a>
+            <a href="#home">بازگشت به بالا</a>
+        </div>
+    </footer>
+
+    <!-- مودال لاگین / ساین آپ -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" data-close="auth-modal">&times;</span>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="login-tab">ورود</button>
+                <button class="tab-btn" data-tab="signup-tab">ثبت‌نام</button>
+            </div>
+            <div id="login-tab" class="tab-panel active">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>ایمیل</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رمز عبور</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn primary full">ورود</button>
+                </form>
+            </div>
+            <div id="signup-tab" class="tab-panel">
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label>نام کاربری</label>
+                        <input type="text" id="signup-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ایمیل</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رمز عبور</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <button type="submit" class="btn primary full">ایجاد حساب</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال سبد خرید -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content wide">
+            <span class="modal-close" data-close="cart-modal">&times;</span>
+            <h3>سبد خرید</h3>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-summary">
+                <div>
+                    <span>مجموع:</span>
+                    <strong id="cart-total">0 تومان</strong>
+                </div>
+                <button class="btn primary" id="btn-checkout">تکمیل سفارش (نمایشی)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال پنل ادمین (ورود) -->
+    <div id="admin-login-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" data-close="admin-login-modal">&times;</span>
+            <h3>ورود ادمین</h3>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label>نام کاربری</label>
+                    <input type="text" id="admin-username" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <input type="password" id="admin-password" placeholder="admin" required>
+                </div>
+                <button type="submit" class="btn primary full">ورود</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- پنل ادمین -->
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-header">
+            <h3>پنل ادمین</h3>
+            <button id="btn-admin-close" class="btn ghost small">خروج از پنل</button>
+        </div>
+        <div class="admin-body">
+            <div class="admin-section">
+                <h4>افزودن اکانت جدید</h4>
+                <form id="admin-add-account-form" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>نام بازی</label>
+                            <input type="text" id="admin-game-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ژانر</label>
+                            <input type="text" id="admin-game-genre" placeholder="FPS / RPG ...">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>قیمت (تومان)</label>
+                            <input type="number" id="admin-game-price" required>
+                        </div>
+                        <div class="form-group">
+                            <label>رتبه / توضیح کوتاه</label>
+                            <input type="text" id="admin-game-tagline" placeholder="Prime, Global, Legendary...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>توضیحات</label>
+                        <textarea id="admin-game-description" rows="3"></textarea>
+                    </div>
+                    <button class="btn primary" type="submit">افزودن اکانت</button>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h4>لیست اکانت‌ها (نمایشی)</h4>
+                <div id="admin-accounts-list" class="admin-accounts-list">
+                    <!-- لیست اکانت‌ها برای ادمین -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

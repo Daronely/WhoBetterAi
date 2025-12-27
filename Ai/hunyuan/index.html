@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameMaster - فروشگاه اکانت های بازی</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-gamepad"></i> GameMaster</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">خانه</a></li>
+                    <li><a href="#accounts">اکانت ها</a></li>
+                    <li><a href="#games">بازی ها</a></li>
+                    <li><a href="#about">درباره ما</a></li>
+                    <li><a href="#contact">تماس با ما</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">ورود</a>
+                    <a href="register.html" class="btn btn-primary">ثبت نام</a>
+                </div>
+                <div class="user-menu" style="display: none;">
+                    <a href="#" class="btn btn-outline">پروفایل</a>
+                    <a href="#" class="btn btn-outline">سبد خرید</a>
+                    <a href="#" class="btn btn-outline">خروج</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>اکانت های بازی با کیفیت بالا</h1>
+                <p>با بهترین قیمت ها و امنیت کامل، اکانت مورد نظر خود را از ما تهیه کنید</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="جستجوی بازی یا اکانت...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Accounts -->
+    <section id="accounts" class="featured-accounts">
+        <div class="container">
+            <h2 class="section-title">اکانت های ویژه</h2>
+            <div class="accounts-grid" id="accounts-container">
+                <!-- Accounts will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="games-section">
+        <div class="container">
+            <h2 class="section-title">بازی های ما</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/300x200?text=Steam" alt="Steam">
+                    <div class="game-info">
+                        <h3>Steam</h3>
+                        <p>بازی های متنوع و پرطرفدار</p>
+                        <a href="#" class="btn btn-outline">مشاهده اکانت ها</a>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/300x200?text=Fortnite" alt="Fortnite">
+                    <div class="game-info">
+                        <h3>Fortnite</h3>
+                        <p>بازی های رقابتی</p>
+                        <a href="#" class="btn btn-outline">مشاهده اکانت ها</a>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/300x200?text=Call+of+Duty" alt="Call of Duty">
+                    <div class="game-info">
+                        <h3>Call of Duty</h3>
+                        <p>بازی های جنگی</p>
+                        <a href="#" class="btn btn-outline">مشاهده اکانت ها</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>درباره GameMaster</h2>
+                    <p>ما در GameMaster متعهد به ارائه بهترین اکانت های بازی با کیفیت و امنیت بالا هستیم. تیم ما از بازیکنان حرفه ای و کارشناسان امنیت تشکیل شده است تا بتوانیم خدماتی بینظیر را برای شما ارائه دهیم.</p>
+                    <p>امنیت مشتریان ما برای ما مهمترین اولویت است و همه اکانت های ما با روش های امنیتی پیشرفته تأمین می شوند.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>10,000+</h3>
+                            <p>مشتری راضی</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>500+</h3>
+                            <p>اکانت موجود</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>24/7</h3>
+                            <p>پشتیبانی</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/500x400?text=GameMaster+Team" alt="GameMaster Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GameMaster</h3>
+                    <p>بهترین اکانت های بازی را با قیمت های مناسب تهیه کنید.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>لینک های سریع</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="#accounts">اکانت ها</a></li>
+                        <li><a href="#games">بازی ها</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>خدمات ما</h3>
+                    <ul>
+                        <li><a href="#">تهیه اکانت</a></li>
+                        <li><a href="#">پشتیبانی</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تماس با ما</h3>
+                    <p><i class="fas fa-phone"></i> 09123456789</p>
+                    <p><i class="fas fa-envelope"></i> info@gamemaster.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> تهران، ایران</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GameMaster. کلیه حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
