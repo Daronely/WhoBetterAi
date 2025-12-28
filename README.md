@@ -43,6 +43,8 @@ PerAi = 8.5/10
 qwen = 4/10
 Zai = 6/10 
 
+لینک ویدیو یوتوب : https://youtu.be/yP7Uy2E2lrl?si=PKAtiaUlhfR-JOJJ
+
 ------------------------------------------------------------------
 ENG
 
@@ -85,3 +87,6 @@ Mistral = 7/10
 PerAi = 8.5/10
 qwen = 4/10
 Zai = 6/10 
+
+
+YT vid Link : https://youtu.be/yP7Uy2E2lrl?si=PKAtiaUlhfR-JOJJ
